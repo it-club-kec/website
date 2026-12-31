@@ -1,0 +1,16 @@
+#!/bin/sh
+# GitHub has no database, so the tests that need one run here before main changes.
+main=no
+while read -r _ sha remote _; do
+  case "$sha" in *[!0]*) [ "$remote" = refs/heads/main ] && main=yes ;; esac
+done
+[ "$main" = yes ] || exit 0
+if [ ! -d supabase ] || [ ! -x node_modules/.bin/vitest ] || ! docker inspect "${TEST_DB:-supabase_db_itclub-website}" >/dev/null 2>&1; then
+  echo 'The database tests did NOT run: the local test database is not on. Start it and run "pnpm test:integration".' >&2
+  exit 0
+fi
+echo 'Testing against the local database before main changes. This takes about 4 minutes.' >&2
+if ! node_modules/.bin/vitest run --project 'integration*' >&2; then
+  echo 'Stopped. The database tests failed, so main stays as it is.' >&2
+  exit 1
+fi

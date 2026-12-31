@@ -1,0 +1,61 @@
+.tour {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  background: transparent;
+  color: var(--kec-fg-default);
+  transition: opacity 250ms;
+}
+.tour::backdrop {
+  background: transparent;
+}
+@starting-style {
+  .tour[open] {
+    opacity: 0;
+  }
+}
+
+.frame {
+  position: absolute;
+  outline: 3px solid var(--kec-bg-brand);
+  box-shadow: 0 0 0 200vmax var(--kec-bg-scrim);
+}
+
+.box {
+  position: absolute;
+  padding-inline: 1rem;
+  padding-top: 0.75rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* A tour of one step has no "1 of 1" above the title. */
+.besideClose {
+  padding-right: 3rem;
+}
+
+/* They stay in sight when the text is longer than the screen. */
+.buttons {
+  position: sticky;
+  bottom: 0;
+  padding-block: 1rem;
+  background: var(--kec-bg-raised);
+}
+/* With very large text they would lie over the words. */
+.box[data-tight] .buttons {
+  position: static;
+}
+
+@media (min-width: 48rem) {
+  .box {
+    padding-inline: 1.5rem;
+    padding-top: 1rem;
+  }
+  .buttons {
+    padding-bottom: 1.5rem;
+  }
+}

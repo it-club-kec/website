@@ -1,0 +1,106 @@
+/* `YakLife` gives one yak at a time a `data-move`. Each movement is short, starts and ends at rest. */
+.yak [data-part='closed'] {
+  opacity: 0;
+}
+.yak > g {
+  transform-origin: 50% 98%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .yak[data-move='blink'] :is([data-part^='eyes'], [data-part^='lashes']) {
+    animation: blink 420ms ease-in-out;
+  }
+  .yak[data-move='blink'] [data-part='closed'] {
+    animation: closed 420ms steps(1);
+  }
+  .yak[data-move='ears'] [data-part='ear-left'] {
+    animation: turn 640ms ease-in-out;
+  }
+  .yak[data-move='ears'] [data-part='ear-right'] {
+    animation: turn 640ms ease-in-out 90ms reverse;
+  }
+  .yak[data-move='arms'] :is([data-part='arm'], [data-part='arm-2']) {
+    animation: wave 1100ms ease-in-out reverse;
+  }
+  .yak[data-move='arms'] [data-part='arm-1'] {
+    animation: wave 1100ms ease-in-out;
+  }
+  .yak[data-move='marks'] [data-part='marks'] {
+    animation: rise 1100ms ease-in-out;
+  }
+  .yak[data-move='lean'] > g {
+    animation: lean 1100ms ease-in-out;
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  45%,
+  55% {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes closed {
+  30%,
+  70% {
+    opacity: 1;
+  }
+  71% {
+    opacity: 0;
+  }
+}
+@keyframes turn {
+  0%,
+  50%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(9deg);
+  }
+  75% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20%,
+  60% {
+    transform: rotate(10deg);
+  }
+  40%,
+  80% {
+    transform: rotate(-4deg);
+  }
+}
+@keyframes rise {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  30%,
+  70% {
+    transform: translateY(-3%);
+  }
+  50% {
+    transform: translateY(0);
+  }
+}
+@keyframes lean {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-2.5deg);
+  }
+  70% {
+    transform: rotate(2.5deg);
+  }
+}

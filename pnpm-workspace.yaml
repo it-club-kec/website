@@ -1,0 +1,5 @@
+# A version must be three days old, so a poisoned release is noticed first.
+minimumReleaseAge: 4320
+allowBuilds:
+  sharp: false
+  unrs-resolver: false

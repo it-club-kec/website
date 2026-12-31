@@ -1,0 +1,8 @@
+.next
+docs
+supabase
+pnpm-lock.yaml
+src/styles/tokens.css
+src/styles/figma-variables.json
+*.md
+src/lib/db/types.ts

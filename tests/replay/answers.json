@@ -1,0 +1,4508 @@
+{
+  "seededAt": "2026-12-30T18:34:13.031307+00:00",
+  "answers": [
+    {
+      "method": "GET",
+      "path": "/rest/v1/albums?select=slug,title,held_on,event:events(kind),ready:photos(media!inner(id)),first:photos(media!inner(bucket,store,path,alt,width,height))&order=held_on.desc&limit=200&first.order=sort_order.asc,id.asc&first.limit=1&ready.limit=500",
+      "body": "",
+      "answer": [
+        {
+          "slug": "talk-night",
+          "title": "Talk night",
+          "held_on": "2026-11-21",
+          "ready": [],
+          "first": [],
+          "event": { "kind": "talk" }
+        },
+        {
+          "slug": "summer-games",
+          "title": "Summer games day",
+          "held_on": "2026-07-24",
+          "ready": [],
+          "first": [],
+          "event": { "kind": "games" }
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/albums?select=slug,title,summary,held_on,event:events(slug,title,summary,kind),photos(media!inner(bucket,store,path,alt,width,height))&slug=eq.draft-album&photos.order=sort_order.asc,id.asc&photos.limit=500",
+      "body": "",
+      "answer": []
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/albums?select=slug,title,summary,held_on,event:events(slug,title,summary,kind),photos(media!inner(bucket,store,path,alt,width,height))&slug=eq.no-such-thing&photos.order=sort_order.asc,id.asc&photos.limit=500",
+      "body": "",
+      "answer": []
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/albums?select=slug,title,summary,held_on,event:events(slug,title,summary,kind),photos(media!inner(bucket,store,path,alt,width,height))&slug=eq.summer-games&photos.order=sort_order.asc,id.asc&photos.limit=500",
+      "body": "",
+      "answer": [
+        {
+          "slug": "summer-games",
+          "title": "Summer games day",
+          "summary": "",
+          "held_on": "2026-07-24",
+          "photos": [],
+          "event": {
+            "kind": "games",
+            "slug": "summer-games",
+            "title": "Summer games day",
+            "summary": "Forty players, one cup."
+          }
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/albums?select=slug,title,summary,held_on,event:events(slug,title,summary,kind),photos(media!inner(bucket,store,path,alt,width,height))&slug=eq.talk-night&photos.order=sort_order.asc,id.asc&photos.limit=500",
+      "body": "",
+      "answer": [
+        {
+          "slug": "talk-night",
+          "title": "Talk night",
+          "summary": "",
+          "held_on": "2026-11-21",
+          "photos": [],
+          "event": {
+            "kind": "talk",
+            "slug": "talk-night",
+            "title": "Talk night",
+            "summary": "Three students, three short talks."
+          }
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/challenges?select=id,slug,title,category,points,closes_at,blocks,hints:challenge_hints(id,body)&event_id=eq.20&slug=eq.late-night-visitor&hints.order=shown_at.asc",
+      "body": "",
+      "answer": [
+        {
+          "id": 9,
+          "slug": "late-night-visitor",
+          "title": "Late night visitor",
+          "category": "forensics",
+          "points": 200,
+          "closes_at": "2026-12-31T00:00:00+00:00",
+          "blocks": [
+            {
+              "text": [{ "text": "The log shows every visitor. One of them came too often." }],
+              "type": "text"
+            }
+          ],
+          "hints": []
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/challenges?select=id,slug,title,category,points,closes_at,blocks,hints:challenge_hints(id,body)&event_id=eq.20&slug=eq.look-behind-the-page&hints.order=shown_at.asc",
+      "body": "",
+      "answer": [
+        {
+          "id": 3,
+          "slug": "look-behind-the-page",
+          "title": "Look behind the page",
+          "category": "web",
+          "points": 100,
+          "closes_at": "2026-12-31T00:00:00+00:00",
+          "blocks": [{ "text": [{ "text": "This page looks empty. Is it?" }], "type": "text" }],
+          "hints": [
+            { "id": 2, "body": "Every browser can show you the source of a page." },
+            { "id": 1, "body": "Notes in the source are not only for the author." }
+          ]
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/challenges?select=id,slug,title,category,points,closes_at,blocks,hints:challenge_hints(id,body)&event_id=eq.20&slug=eq.lost-photo&hints.order=shown_at.asc",
+      "body": "",
+      "answer": [
+        {
+          "id": 8,
+          "slug": "lost-photo",
+          "title": "The lost photo",
+          "category": "forensics",
+          "points": 100,
+          "closes_at": "2026-12-31T00:00:00+00:00",
+          "blocks": [
+            {
+              "text": [{ "text": "The file says it is a picture. Your computer does not agree." }],
+              "type": "text"
+            }
+          ],
+          "hints": []
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/challenges?select=id,slug,title,category,points,closes_at,blocks,hints:challenge_hints(id,body)&event_id=eq.20&slug=eq.no-such-thing&hints.order=shown_at.asc",
+      "body": "",
+      "answer": []
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/challenges?select=id,slug,title,category,points,closes_at,blocks,hints:challenge_hints(id,body)&event_id=eq.20&slug=eq.not-open-yet&hints.order=shown_at.asc",
+      "body": "",
+      "answer": [
+        {
+          "id": 11,
+          "slug": "not-open-yet",
+          "title": "Not open yet",
+          "category": "misc",
+          "points": 200,
+          "closes_at": "2026-12-31T00:00:00+00:00",
+          "blocks": [{ "text": [{ "text": "This one opens near the end." }], "type": "text" }],
+          "hints": []
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/challenges?select=id,slug,title,category,points,closes_at,blocks,hints:challenge_hints(id,body)&event_id=eq.20&slug=eq.old-letters&hints.order=shown_at.asc",
+      "body": "",
+      "answer": [
+        {
+          "id": 6,
+          "slug": "old-letters",
+          "title": "Old letters",
+          "category": "crypto",
+          "points": 100,
+          "closes_at": "2026-12-31T00:00:00+00:00",
+          "blocks": [
+            {
+              "text": [{ "text": "Someone moved every letter by the same number of steps." }],
+              "type": "text"
+            }
+          ],
+          "hints": []
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/challenges?select=id,slug,title,category,points,closes_at,blocks,hints:challenge_hints(id,body)&event_id=eq.20&slug=eq.read-the-rules&hints.order=shown_at.asc",
+      "body": "",
+      "answer": [
+        {
+          "id": 10,
+          "slug": "read-the-rules",
+          "title": "Read the rules",
+          "category": "misc",
+          "points": 100,
+          "closes_at": "2026-12-31T00:00:00+00:00",
+          "blocks": [
+            {
+              "text": [{ "text": "Everybody accepts the rules. Did you read them?" }],
+              "type": "text"
+            }
+          ],
+          "hints": []
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/challenges?select=id,slug,title,category,points,closes_at,blocks,hints:challenge_hints(id,body)&event_id=eq.20&slug=eq.same-key-twice&hints.order=shown_at.asc",
+      "body": "",
+      "answer": [
+        {
+          "id": 7,
+          "slug": "same-key-twice",
+          "title": "Same key twice",
+          "category": "crypto",
+          "points": 200,
+          "closes_at": "2026-12-31T00:00:00+00:00",
+          "blocks": [
+            { "text": [{ "text": "Two messages, one key. That was a mistake." }], "type": "text" }
+          ],
+          "hints": [{ "id": 3, "body": "What is left when you combine both messages?" }]
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/challenges?select=id,slug,title,category,points,closes_at,blocks,hints:challenge_hints(id,body)&event_id=eq.20&slug=eq.two-doors&hints.order=shown_at.asc",
+      "body": "",
+      "answer": [
+        {
+          "id": 5,
+          "slug": "two-doors",
+          "title": "Two doors",
+          "category": "web",
+          "points": 300,
+          "closes_at": "2026-12-31T00:00:00+00:00",
+          "blocks": [
+            {
+              "text": [{ "text": "Both doors open the same room. Only one checks your name." }],
+              "type": "text"
+            }
+          ],
+          "hints": []
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/challenges?select=id,slug,title,category,points,closes_at,blocks,hints:challenge_hints(id,body)&event_id=eq.20&slug=eq.who-is-admin&hints.order=shown_at.asc",
+      "body": "",
+      "answer": [
+        {
+          "id": 4,
+          "slug": "who-is-admin",
+          "title": "Who is the admin?",
+          "category": "web",
+          "points": 200,
+          "closes_at": "2026-12-31T00:00:00+00:00",
+          "blocks": [
+            {
+              "text": [{ "text": "The login page trusts one small word too much." }],
+              "type": "text"
+            }
+          ],
+          "hints": []
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/club_years?select=slug&order=slug.desc&limit=50",
+      "body": "",
+      "answer": [{ "slug": "26-27" }, { "slug": "25-26" }]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/club_years?select=slug,members:year_members(id,title,team_group,person:people(name,quote,hair,hair_color,clothes,clothes_color,face,lashes,glasses,extra,github_url,linkedin_url,public_email,old:media(bucket,path,alt,width,height),real:person_photos(file)))&slug=eq.25-26&members.order=sort_order.asc,id.asc&members.limit=200",
+      "body": "",
+      "answer": [
+        {
+          "slug": "25-26",
+          "members": [
+            {
+              "id": 3,
+              "title": "President",
+              "person": {
+                "old": null,
+                "face": "smile",
+                "hair": "messy",
+                "name": "Hari Madal",
+                "real": null,
+                "extra": "none",
+                "quote": "It was a good year.",
+                "lashes": false,
+                "clothes": "sweater",
+                "glasses": "round",
+                "github_url": null,
+                "hair_color": "white",
+                "linkedin_url": null,
+                "public_email": null,
+                "clothes_color": "black"
+              },
+              "team_group": "Leading the club"
+            },
+            {
+              "id": 8,
+              "title": "Vice President",
+              "person": {
+                "old": null,
+                "face": "smile",
+                "hair": "side-part",
+                "name": "Mira Chautari",
+                "real": null,
+                "extra": "none",
+                "quote": "Ask early. It saves a night.",
+                "lashes": false,
+                "clothes": "shirt",
+                "glasses": "round",
+                "github_url": "https://github.com/made-up-example",
+                "hair_color": "dark",
+                "linkedin_url": "https://www.linkedin.com/in/made-up-example",
+                "public_email": "mira@example.test",
+                "clothes_color": "white"
+              },
+              "team_group": "Leading the club"
+            },
+            {
+              "id": 2,
+              "title": "Secretary",
+              "person": {
+                "old": null,
+                "face": "grin",
+                "hair": "long",
+                "name": "Sabina Ukalo",
+                "real": null,
+                "extra": "none",
+                "quote": null,
+                "lashes": true,
+                "clothes": "hoodie",
+                "glasses": "none",
+                "github_url": null,
+                "hair_color": "orange",
+                "linkedin_url": "https://www.linkedin.com/in/made-up-example",
+                "public_email": null,
+                "clothes_color": "white"
+              },
+              "team_group": "Leading the club"
+            },
+            {
+              "id": 1,
+              "title": "Lead Developer",
+              "person": {
+                "old": null,
+                "face": "wink",
+                "hair": "quiff",
+                "name": "Prabin Orali",
+                "real": null,
+                "extra": "none",
+                "quote": null,
+                "lashes": false,
+                "clothes": "t-shirt",
+                "glasses": "none",
+                "github_url": "https://github.com/made-up-example",
+                "hair_color": "white",
+                "linkedin_url": null,
+                "public_email": null,
+                "clothes_color": "orange"
+              },
+              "team_group": "Building and designing"
+            },
+            {
+              "id": 5,
+              "title": "Developer",
+              "person": {
+                "old": null,
+                "face": "grin",
+                "hair": "curly",
+                "name": "Rohan Naksa",
+                "real": null,
+                "extra": "none",
+                "quote": "It works on my laptop.",
+                "lashes": false,
+                "clothes": "t-shirt",
+                "glasses": "none",
+                "github_url": "https://github.com/made-up-example",
+                "hair_color": "dark",
+                "linkedin_url": "https://www.linkedin.com/in/made-up-example",
+                "public_email": null,
+                "clothes_color": "orange"
+              },
+              "team_group": "Building and designing"
+            },
+            {
+              "id": 4,
+              "title": "Designer",
+              "person": {
+                "old": null,
+                "face": "smile",
+                "hair": "quiff",
+                "name": "Tara Kagaj",
+                "real": null,
+                "extra": "none",
+                "quote": "Paper first.",
+                "lashes": true,
+                "clothes": "sweater",
+                "glasses": "none",
+                "github_url": null,
+                "hair_color": "dark",
+                "linkedin_url": "https://www.linkedin.com/in/made-up-example",
+                "public_email": null,
+                "clothes_color": "black"
+              },
+              "team_group": "Building and designing"
+            },
+            {
+              "id": 7,
+              "title": "Event Coordinator",
+              "person": {
+                "old": null,
+                "face": "smile",
+                "hair": "messy",
+                "name": "Sujal Bijuli",
+                "real": null,
+                "extra": "headphones",
+                "quote": "Start small, then show it to someone.",
+                "lashes": false,
+                "clothes": "hoodie",
+                "glasses": "none",
+                "github_url": "https://github.com/made-up-example",
+                "hair_color": "dark",
+                "linkedin_url": null,
+                "public_email": null,
+                "clothes_color": "black"
+              },
+              "team_group": "Events and outreach"
+            },
+            {
+              "id": 6,
+              "title": "Executive Member",
+              "person": {
+                "old": null,
+                "face": "smile",
+                "hair": "waves",
+                "name": "Asmi Junkiri",
+                "real": null,
+                "extra": "none",
+                "quote": null,
+                "lashes": true,
+                "clothes": "jacket",
+                "glasses": "none",
+                "github_url": null,
+                "hair_color": "dark",
+                "linkedin_url": "https://www.linkedin.com/in/made-up-example",
+                "public_email": null,
+                "clothes_color": "black"
+              },
+              "team_group": "Executive members"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/club_years?select=slug,members:year_members(id,title,team_group,person:people(name,quote,hair,hair_color,clothes,clothes_color,face,lashes,glasses,extra,github_url,linkedin_url,public_email,old:media(bucket,path,alt,width,height),real:person_photos(file)))&slug=eq.26-27&members.order=sort_order.asc,id.asc&members.limit=200",
+      "body": "",
+      "answer": [
+        {
+          "slug": "26-27",
+          "members": [
+            {
+              "id": 24,
+              "title": "President",
+              "person": {
+                "old": null,
+                "face": "smile",
+                "hair": "side-part",
+                "name": "Mira Chautari",
+                "real": null,
+                "extra": "none",
+                "quote": "Ask early. It saves a night.",
+                "lashes": false,
+                "clothes": "shirt",
+                "glasses": "round",
+                "github_url": "https://github.com/made-up-example",
+                "hair_color": "dark",
+                "linkedin_url": "https://www.linkedin.com/in/made-up-example",
+                "public_email": "mira@example.test",
+                "clothes_color": "white"
+              },
+              "team_group": "Leading the club"
+            },
+            {
+              "id": 23,
+              "title": "Vice President",
+              "person": {
+                "old": null,
+                "face": "smile",
+                "hair": "messy",
+                "name": "Sujal Bijuli",
+                "real": null,
+                "extra": "headphones",
+                "quote": "Start small, then show it to someone.",
+                "lashes": false,
+                "clothes": "hoodie",
+                "glasses": "none",
+                "github_url": "https://github.com/made-up-example",
+                "hair_color": "dark",
+                "linkedin_url": null,
+                "public_email": null,
+                "clothes_color": "black"
+              },
+              "team_group": "Leading the club"
+            },
+            {
+              "id": 22,
+              "title": "Secretary",
+              "person": {
+                "old": null,
+                "face": "smile",
+                "hair": "waves",
+                "name": "Asmi Junkiri",
+                "real": null,
+                "extra": "none",
+                "quote": null,
+                "lashes": true,
+                "clothes": "jacket",
+                "glasses": "none",
+                "github_url": null,
+                "hair_color": "dark",
+                "linkedin_url": "https://www.linkedin.com/in/made-up-example",
+                "public_email": null,
+                "clothes_color": "black"
+              },
+              "team_group": "Leading the club"
+            },
+            {
+              "id": 21,
+              "title": "Vice Secretary",
+              "person": {
+                "old": null,
+                "face": "smile",
+                "hair": "bob",
+                "name": "Nima Batokuna",
+                "real": null,
+                "extra": "none",
+                "quote": "I write the list, then I lose the list.",
+                "lashes": false,
+                "clothes": "hoodie",
+                "glasses": "none",
+                "github_url": null,
+                "hair_color": "dark",
+                "linkedin_url": null,
+                "public_email": null,
+                "clothes_color": "white"
+              },
+              "team_group": "Leading the club"
+            },
+            {
+              "id": 20,
+              "title": "Lead Developer",
+              "person": {
+                "old": null,
+                "face": "grin",
+                "hair": "curly",
+                "name": "Rohan Naksa",
+                "real": null,
+                "extra": "none",
+                "quote": "It works on my laptop.",
+                "lashes": false,
+                "clothes": "t-shirt",
+                "glasses": "none",
+                "github_url": "https://github.com/made-up-example",
+                "hair_color": "dark",
+                "linkedin_url": "https://www.linkedin.com/in/made-up-example",
+                "public_email": null,
+                "clothes_color": "orange"
+              },
+              "team_group": "Building and designing"
+            },
+            {
+              "id": 19,
+              "title": "Lead Designer",
+              "person": {
+                "old": null,
+                "face": "smile",
+                "hair": "quiff",
+                "name": "Tara Kagaj",
+                "real": null,
+                "extra": "none",
+                "quote": "Paper first.",
+                "lashes": true,
+                "clothes": "sweater",
+                "glasses": "none",
+                "github_url": null,
+                "hair_color": "dark",
+                "linkedin_url": "https://www.linkedin.com/in/made-up-example",
+                "public_email": null,
+                "clothes_color": "black"
+              },
+              "team_group": "Building and designing"
+            },
+            {
+              "id": 18,
+              "title": "Developer",
+              "person": {
+                "old": null,
+                "face": "smile",
+                "hair": "messy",
+                "name": "Bibek Dhoka",
+                "real": null,
+                "extra": "dhaka-topi",
+                "quote": null,
+                "lashes": false,
+                "clothes": "shirt",
+                "glasses": "none",
+                "github_url": "https://github.com/made-up-example",
+                "hair_color": "dark",
+                "linkedin_url": null,
+                "public_email": null,
+                "clothes_color": "white"
+              },
+              "team_group": "Building and designing"
+            },
+            {
+              "id": 17,
+              "title": "Designer",
+              "person": {
+                "old": null,
+                "face": "smile",
+                "hair": "bun",
+                "name": "Ojaswi Gurans",
+                "real": null,
+                "extra": "none",
+                "quote": null,
+                "lashes": true,
+                "clothes": "sweater",
+                "glasses": "none",
+                "github_url": null,
+                "hair_color": "dark",
+                "linkedin_url": null,
+                "public_email": null,
+                "clothes_color": "white"
+              },
+              "team_group": "Building and designing"
+            },
+            {
+              "id": 16,
+              "title": "Outreach Manager",
+              "person": {
+                "old": null,
+                "face": "cheeky",
+                "hair": "spiky",
+                "name": "Kiran Batti",
+                "real": null,
+                "extra": "none",
+                "quote": "If nobody knows about it, it did not happen.",
+                "lashes": false,
+                "clothes": "jacket",
+                "glasses": "none",
+                "github_url": null,
+                "hair_color": "orange",
+                "linkedin_url": "https://www.linkedin.com/in/made-up-example",
+                "public_email": "kiran@example.test",
+                "clothes_color": "white"
+              },
+              "team_group": "Events and outreach"
+            },
+            {
+              "id": 15,
+              "title": "Event Coordinator",
+              "person": {
+                "old": null,
+                "face": "smile",
+                "hair": "messy",
+                "name": "Laxmi Pustak",
+                "real": null,
+                "extra": "beanie",
+                "quote": "Tea is part of the plan.",
+                "lashes": true,
+                "clothes": "hoodie",
+                "glasses": "none",
+                "github_url": null,
+                "hair_color": "dark",
+                "linkedin_url": null,
+                "public_email": null,
+                "clothes_color": "orange"
+              },
+              "team_group": "Events and outreach"
+            },
+            {
+              "id": 14,
+              "title": "Social Media Handler",
+              "person": {
+                "old": null,
+                "face": "smile",
+                "hair": "curly",
+                "name": "Dawa Himtara",
+                "real": null,
+                "extra": "none",
+                "quote": null,
+                "lashes": false,
+                "clothes": "shirt",
+                "glasses": "square",
+                "github_url": null,
+                "hair_color": "white",
+                "linkedin_url": null,
+                "public_email": null,
+                "clothes_color": "black"
+              },
+              "team_group": "Events and outreach"
+            },
+            {
+              "id": 13,
+              "title": "Executive Member",
+              "person": {
+                "old": null,
+                "face": "smile",
+                "hair": "quiff",
+                "name": "Ishan Kalam",
+                "real": null,
+                "extra": "none",
+                "quote": null,
+                "lashes": false,
+                "clothes": "jacket",
+                "glasses": "dark",
+                "github_url": "https://github.com/made-up-example",
+                "hair_color": "dark",
+                "linkedin_url": null,
+                "public_email": null,
+                "clothes_color": "orange"
+              },
+              "team_group": "Executive members"
+            },
+            {
+              "id": 12,
+              "title": "Executive Member",
+              "person": {
+                "old": null,
+                "face": "wink",
+                "hair": "side-part",
+                "name": "Pema Danfe",
+                "real": null,
+                "extra": "none",
+                "quote": "Hello. I am new here too.",
+                "lashes": false,
+                "clothes": "t-shirt",
+                "glasses": "none",
+                "github_url": null,
+                "hair_color": "orange",
+                "linkedin_url": null,
+                "public_email": null,
+                "clothes_color": "black"
+              },
+              "team_group": "Executive members"
+            },
+            {
+              "id": 11,
+              "title": "Executive Member",
+              "person": {
+                "old": null,
+                "face": "smile",
+                "hair": "long",
+                "name": "Srijana Jhyal",
+                "real": null,
+                "extra": "cap",
+                "quote": null,
+                "lashes": true,
+                "clothes": "jacket",
+                "glasses": "none",
+                "github_url": null,
+                "hair_color": "dark",
+                "linkedin_url": null,
+                "public_email": null,
+                "clothes_color": "black"
+              },
+              "team_group": "Executive members"
+            },
+            {
+              "id": 10,
+              "title": "Executive Member",
+              "person": {
+                "old": null,
+                "face": "surprised",
+                "hair": "spiky",
+                "name": "Yug Tarebhir",
+                "real": null,
+                "extra": "none",
+                "quote": null,
+                "lashes": false,
+                "clothes": "t-shirt",
+                "glasses": "none",
+                "github_url": null,
+                "hair_color": "dark",
+                "linkedin_url": null,
+                "public_email": null,
+                "clothes_color": "white"
+              },
+              "team_group": "Executive members"
+            },
+            {
+              "id": 9,
+              "title": "Executive Member",
+              "person": {
+                "old": null,
+                "face": "smile",
+                "hair": "braids",
+                "name": "Anushka Phoolbari Dhungedhara",
+                "real": null,
+                "extra": "flower",
+                "quote": "My name does not fit on most forms, so it is a good test.",
+                "lashes": true,
+                "clothes": "sweater",
+                "glasses": "none",
+                "github_url": null,
+                "hair_color": "dark",
+                "linkedin_url": null,
+                "public_email": null,
+                "clothes_color": "orange"
+              },
+              "team_group": "Executive members"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/club_years?select=slug,members:year_members(id,title,team_group,person:people(name,quote,hair,hair_color,clothes,clothes_color,face,lashes,glasses,extra,github_url,linkedin_url,public_email,old:media(bucket,path,alt,width,height),real:person_photos(file)))&slug=eq.27-28&members.order=sort_order.asc,id.asc&members.limit=200",
+      "body": "",
+      "answer": []
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/club_years?select=slug,members:year_members(id,title,team_group,person:people(name,quote,hair,hair_color,clothes,clothes_color,face,lashes,glasses,extra,github_url,linkedin_url,public_email,old:media(bucket,path,alt,width,height),real:person_photos(file)))&slug=eq.no-such-thing&members.order=sort_order.asc,id.asc&members.limit=200",
+      "body": "",
+      "answer": []
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/dristi_next?select=shown,edition,line",
+      "body": "",
+      "answer": { "shown": false, "edition": "", "line": "" }
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/events?select=id,version,updated_at,slug,title,kind,summary,place,cover_key,starts_at,ends_at,registration,google_form_url,opens_at,closes_at,closed_by_hand,seat_limit,waiting_list,cancelled_at,cancel_reason,held_until,cover:media(bucket,path,alt,width,height),seats:event_seats(taken,google_count),festival:festival_events!festival_events_event_id_fkey(arena,festival_id)&order=starts_at.desc&limit=200",
+      "body": "",
+      "answer": [
+        {
+          "id": 11,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "open-day",
+          "title": "Club open day",
+          "kind": "festival",
+          "summary": "See what we build, try it and meet the people behind it.",
+          "place": "College ground",
+          "cover_key": "festival-color",
+          "starts_at": "2027-03-11T05:15:00+00:00",
+          "ends_at": "2027-03-11T10:15:00+00:00",
+          "registration": "none",
+          "google_form_url": null,
+          "opens_at": null,
+          "closes_at": null,
+          "closed_by_hand": false,
+          "seat_limit": null,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "cover": null,
+          "seats": { "taken": 0, "google_count": null },
+          "festival": null
+        },
+        {
+          "id": 10,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "games-day",
+          "title": "Games day",
+          "kind": "games",
+          "summary": "Chess, football on a screen and one very old arcade machine.",
+          "place": "Seminar hall",
+          "cover_key": "games-color",
+          "starts_at": "2027-02-14T06:15:00+00:00",
+          "ends_at": "2027-02-14T11:15:00+00:00",
+          "registration": "none",
+          "google_form_url": null,
+          "opens_at": null,
+          "closes_at": null,
+          "closed_by_hand": false,
+          "seat_limit": null,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "cover": null,
+          "seats": { "taken": 0, "google_count": null },
+          "festival": null
+        },
+        {
+          "id": 2,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "later-talk",
+          "title": "A talk about careers",
+          "kind": "talk",
+          "summary": "Three former students tell how they found their first job.",
+          "place": "Seminar hall",
+          "cover_key": "career-color",
+          "starts_at": "2027-02-09T08:15:00+00:00",
+          "ends_at": "2027-02-09T10:15:00+00:00",
+          "registration": "form",
+          "google_form_url": null,
+          "opens_at": "2027-01-20T03:15:00+00:00",
+          "closes_at": "2027-02-08T11:15:00+00:00",
+          "closed_by_hand": false,
+          "seat_limit": 80,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "cover": null,
+          "seats": { "taken": 0, "google_count": null },
+          "festival": null
+        },
+        {
+          "id": 9,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "winter-hackathon",
+          "title": "Winter hackathon",
+          "kind": "hackathon",
+          "summary": "Two days, one idea and a team of up to four.",
+          "place": "Main hall",
+          "cover_key": "hackathon-color",
+          "starts_at": "2027-02-04T04:15:00+00:00",
+          "ends_at": "2027-02-05T12:15:00+00:00",
+          "registration": "google",
+          "google_form_url": "https://forms.gle/made-up-example",
+          "opens_at": "2026-12-26T03:15:00+00:00",
+          "closes_at": "2027-01-30T11:15:00+00:00",
+          "closed_by_hand": false,
+          "seat_limit": 100,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "cover": null,
+          "seats": { "taken": 0, "google_count": 34 },
+          "festival": null
+        },
+        {
+          "id": 6,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "first-website",
+          "title": "Build your first website",
+          "kind": "workshop",
+          "summary": "Make one page, style it and put it online before lunch.",
+          "place": "Computer lab",
+          "cover_key": "website-color",
+          "starts_at": "2027-01-28T04:15:00+00:00",
+          "ends_at": "2027-01-28T07:15:00+00:00",
+          "registration": "form",
+          "google_form_url": null,
+          "opens_at": "2026-12-28T03:15:00+00:00",
+          "closes_at": "2027-01-26T11:15:00+00:00",
+          "closed_by_hand": false,
+          "seat_limit": 40,
+          "waiting_list": true,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "cover": null,
+          "seats": { "taken": 28, "google_count": null },
+          "festival": null
+        },
+        {
+          "id": 7,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "design-with-figma",
+          "title": "UI design with Figma",
+          "kind": "workshop",
+          "summary": "Draw a small app, then test it with the person next to you.",
+          "place": "Seminar hall",
+          "cover_key": "ui-and-ux-color",
+          "starts_at": "2027-01-21T04:15:00+00:00",
+          "ends_at": "2027-01-21T08:15:00+00:00",
+          "registration": "form",
+          "google_form_url": null,
+          "opens_at": "2026-12-21T03:15:00+00:00",
+          "closes_at": "2027-01-20T11:15:00+00:00",
+          "closed_by_hand": false,
+          "seat_limit": 25,
+          "waiting_list": true,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "cover": null,
+          "seats": { "taken": 25, "google_count": null },
+          "festival": null
+        },
+        {
+          "id": 1,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "open-workshop",
+          "title": "Python from zero",
+          "kind": "workshop",
+          "summary": "Write your first small program and take it home.",
+          "place": "Computer lab",
+          "cover_key": "python-color",
+          "starts_at": "2027-01-14T04:15:00+00:00",
+          "ends_at": "2027-01-14T07:15:00+00:00",
+          "registration": "form",
+          "google_form_url": null,
+          "opens_at": "2026-12-29T18:34:13.031307+00:00",
+          "closes_at": "2027-01-13T11:15:00+00:00",
+          "closed_by_hand": false,
+          "seat_limit": 30,
+          "waiting_list": true,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "cover": null,
+          "seats": { "taken": 0, "google_count": null },
+          "festival": null
+        },
+        {
+          "id": 8,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "laptop-clinic",
+          "title": "Laptop clinic",
+          "kind": "other",
+          "summary": "Bring a slow laptop and leave with a faster one.",
+          "place": "Room next to the canteen",
+          "cover_key": "hardware-color",
+          "starts_at": "2027-01-09T06:15:00+00:00",
+          "ends_at": "2027-01-09T09:15:00+00:00",
+          "registration": "form",
+          "google_form_url": null,
+          "opens_at": "2026-12-19T03:15:00+00:00",
+          "closes_at": "2027-01-08T11:15:00+00:00",
+          "closed_by_hand": false,
+          "seat_limit": 12,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "cover": null,
+          "seats": { "taken": 12, "google_count": null },
+          "festival": null
+        },
+        {
+          "id": 12,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "project-demonstration",
+          "title": "Project demonstration",
+          "kind": "other",
+          "summary": "Teams show what they made this semester.",
+          "place": "Main hall",
+          "cover_key": "project-demo-color",
+          "starts_at": "2027-01-06T05:15:00+00:00",
+          "ends_at": "2027-01-06T09:15:00+00:00",
+          "registration": "form",
+          "google_form_url": null,
+          "opens_at": "2026-12-11T03:15:00+00:00",
+          "closes_at": "2026-12-29T11:15:00+00:00",
+          "closed_by_hand": false,
+          "seat_limit": 50,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "cover": null,
+          "seats": { "taken": 0, "google_count": null },
+          "festival": null
+        },
+        {
+          "id": 5,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "test-ctf",
+          "title": "Practice CTF",
+          "kind": "ctf",
+          "summary": "Small puzzles for beginners. Play alone or with up to three friends.",
+          "place": "Online",
+          "cover_key": "ctf-color",
+          "starts_at": "2027-01-02T05:15:00+00:00",
+          "ends_at": "2027-01-02T11:15:00+00:00",
+          "registration": "form",
+          "google_form_url": null,
+          "opens_at": "2026-12-29T18:34:13.031307+00:00",
+          "closes_at": "2026-12-31T18:00:00+00:00",
+          "closed_by_hand": false,
+          "seat_limit": 60,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "cover": null,
+          "seats": { "taken": 0, "google_count": null },
+          "festival": null
+        },
+        {
+          "id": 21,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "dristi-games",
+          "title": "Games day",
+          "kind": "games",
+          "summary": "Three games, and one winner in each. A win gives three points.",
+          "place": "Seminar hall",
+          "cover_key": "games-color",
+          "starts_at": "2026-12-31T19:00:00+00:00",
+          "ends_at": "2027-01-01T00:00:00+00:00",
+          "registration": "form",
+          "google_form_url": null,
+          "opens_at": "2026-12-05T18:00:00+00:00",
+          "closes_at": "2026-12-31T18:00:00+00:00",
+          "closed_by_hand": false,
+          "seat_limit": 40,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "cover": null,
+          "seats": { "taken": 0, "google_count": null },
+          "festival": { "arena": "games", "festival_id": 18 }
+        },
+        {
+          "id": 20,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "dristi-ctf",
+          "title": "Capture the Flag",
+          "kind": "ctf",
+          "summary": "Solve puzzles and find the hidden flags. Every flag moves you up.",
+          "place": "Computer lab",
+          "cover_key": "ctf-color",
+          "starts_at": "2026-12-30T16:00:00+00:00",
+          "ends_at": "2026-12-31T00:00:00+00:00",
+          "registration": "form",
+          "google_form_url": null,
+          "opens_at": "2026-12-05T18:00:00+00:00",
+          "closes_at": "2026-12-29T18:00:00+00:00",
+          "closed_by_hand": false,
+          "seat_limit": 40,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "cover": null,
+          "seats": { "taken": 0, "google_count": null },
+          "festival": { "arena": "ctf", "festival_id": 18 }
+        },
+        {
+          "id": 18,
+          "version": 17,
+          "updated_at": "2026-12-30T21:42:36.441502+00:00",
+          "slug": "dristi",
+          "title": "Dristi 4.0",
+          "kind": "festival",
+          "summary": "See what you can build in three days.",
+          "place": "Main hall",
+          "cover_key": "festival-color",
+          "starts_at": "2026-12-29T15:00:00+00:00",
+          "ends_at": "2027-01-01T00:00:00+00:00",
+          "registration": "none",
+          "google_form_url": null,
+          "opens_at": null,
+          "closes_at": null,
+          "closed_by_hand": false,
+          "seat_limit": null,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "cover": null,
+          "seats": { "taken": 0, "google_count": null },
+          "festival": null
+        },
+        {
+          "id": 19,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "dristi-hackathon",
+          "title": "Hackathon",
+          "kind": "hackathon",
+          "summary": "Build a project in one night. Judges score what works, not the slides.",
+          "place": "Main hall",
+          "cover_key": "hackathon-color",
+          "starts_at": "2026-12-29T15:00:00+00:00",
+          "ends_at": "2026-12-30T15:00:00+00:00",
+          "registration": "form",
+          "google_form_url": null,
+          "opens_at": "2026-12-05T18:00:00+00:00",
+          "closes_at": "2026-12-28T18:00:00+00:00",
+          "closed_by_hand": false,
+          "seat_limit": 20,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "cover": null,
+          "seats": { "taken": 0, "google_count": null },
+          "festival": { "arena": "hackathon", "festival_id": 18 }
+        },
+        {
+          "id": 3,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "past-workshop",
+          "title": "Git basics",
+          "kind": "workshop",
+          "summary": "Save your work, go back in time and share it with a team.",
+          "place": "Computer lab",
+          "cover_key": "git-and-github-color",
+          "starts_at": "2026-12-01T04:15:00+00:00",
+          "ends_at": "2026-12-01T07:15:00+00:00",
+          "registration": "form",
+          "google_form_url": null,
+          "opens_at": "2026-11-11T03:15:00+00:00",
+          "closes_at": "2026-11-30T11:15:00+00:00",
+          "closed_by_hand": false,
+          "seat_limit": 30,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "cover": null,
+          "seats": { "taken": 0, "google_count": null },
+          "festival": null
+        },
+        {
+          "id": 13,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "talk-night",
+          "title": "Talk night",
+          "kind": "talk",
+          "summary": "Three students, three short talks.",
+          "place": "Main hall",
+          "cover_key": "talk-black",
+          "starts_at": "2026-11-21T11:15:00+00:00",
+          "ends_at": "2026-11-21T13:15:00+00:00",
+          "registration": "none",
+          "google_form_url": null,
+          "opens_at": null,
+          "closes_at": null,
+          "closed_by_hand": false,
+          "seat_limit": null,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "cover": null,
+          "seats": { "taken": 0, "google_count": null },
+          "festival": null
+        },
+        {
+          "id": 14,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "cybersecurity-basics",
+          "title": "Cybersecurity basics",
+          "kind": "workshop",
+          "summary": "How accounts get stolen, and what stops it.",
+          "place": "Computer lab",
+          "cover_key": "security-black",
+          "starts_at": "2026-10-17T04:15:00+00:00",
+          "ends_at": "2026-10-17T07:15:00+00:00",
+          "registration": "form",
+          "google_form_url": null,
+          "opens_at": "2026-09-27T03:15:00+00:00",
+          "closes_at": "2026-10-16T11:15:00+00:00",
+          "closed_by_hand": false,
+          "seat_limit": 40,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "cover": null,
+          "seats": { "taken": 0, "google_count": null },
+          "festival": null
+        },
+        {
+          "id": 15,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "first-year-hack-night",
+          "title": "First-year hack night",
+          "kind": "hackathon",
+          "summary": "One evening to build something silly.",
+          "place": "Computer lab",
+          "cover_key": "hackathon-black",
+          "starts_at": "2026-09-02T10:15:00+00:00",
+          "ends_at": "2026-09-02T15:15:00+00:00",
+          "registration": "form",
+          "google_form_url": null,
+          "opens_at": "2026-08-13T03:15:00+00:00",
+          "closes_at": "2026-09-01T11:15:00+00:00",
+          "closed_by_hand": false,
+          "seat_limit": 40,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "cover": null,
+          "seats": { "taken": 0, "google_count": null },
+          "festival": null
+        },
+        {
+          "id": 16,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "summer-games",
+          "title": "Summer games day",
+          "kind": "games",
+          "summary": "Forty players, one cup.",
+          "place": "Seminar hall",
+          "cover_key": "fifa-color",
+          "starts_at": "2026-07-24T06:15:00+00:00",
+          "ends_at": "2026-07-24T11:15:00+00:00",
+          "registration": "none",
+          "google_form_url": null,
+          "opens_at": null,
+          "closes_at": null,
+          "closed_by_hand": false,
+          "seat_limit": null,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "cover": null,
+          "seats": { "taken": 0, "google_count": null },
+          "festival": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/events?select=id,version,updated_at,slug,title,kind,summary,place,cover_key,starts_at,ends_at,registration,google_form_url,opens_at,closes_at,closed_by_hand,seat_limit,waiting_list,cancelled_at,cancel_reason,held_until,cover:media(bucket,path,alt,width,height),seats:event_seats(taken,google_count),festival:festival_events!festival_events_event_id_fkey(arena,festival_id),blocks,schedule:event_schedule(starts_at,title,details,is_break)&slug=eq.cybersecurity-basics&schedule.order=starts_at.asc&schedule.limit=100",
+      "body": "",
+      "answer": [
+        {
+          "id": 14,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "cybersecurity-basics",
+          "title": "Cybersecurity basics",
+          "kind": "workshop",
+          "summary": "How accounts get stolen, and what stops it.",
+          "place": "Computer lab",
+          "cover_key": "security-black",
+          "starts_at": "2026-10-17T04:15:00+00:00",
+          "ends_at": "2026-10-17T07:15:00+00:00",
+          "registration": "form",
+          "google_form_url": null,
+          "opens_at": "2026-09-27T03:15:00+00:00",
+          "closes_at": "2026-10-16T11:15:00+00:00",
+          "closed_by_hand": false,
+          "seat_limit": 40,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "blocks": [
+            {
+              "text": [
+                { "text": "We looked at fake emails, long passwords and the second login step." }
+              ],
+              "type": "text"
+            }
+          ],
+          "schedule": [],
+          "cover": null,
+          "seats": { "taken": 0, "google_count": null },
+          "festival": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/events?select=id,version,updated_at,slug,title,kind,summary,place,cover_key,starts_at,ends_at,registration,google_form_url,opens_at,closes_at,closed_by_hand,seat_limit,waiting_list,cancelled_at,cancel_reason,held_until,cover:media(bucket,path,alt,width,height),seats:event_seats(taken,google_count),festival:festival_events!festival_events_event_id_fkey(arena,festival_id),blocks,schedule:event_schedule(starts_at,title,details,is_break)&slug=eq.design-with-figma&schedule.order=starts_at.asc&schedule.limit=100",
+      "body": "",
+      "answer": [
+        {
+          "id": 7,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "design-with-figma",
+          "title": "UI design with Figma",
+          "kind": "workshop",
+          "summary": "Draw a small app, then test it with the person next to you.",
+          "place": "Seminar hall",
+          "cover_key": "ui-and-ux-color",
+          "starts_at": "2027-01-21T04:15:00+00:00",
+          "ends_at": "2027-01-21T08:15:00+00:00",
+          "registration": "form",
+          "google_form_url": null,
+          "opens_at": "2026-12-21T03:15:00+00:00",
+          "closes_at": "2027-01-20T11:15:00+00:00",
+          "closed_by_hand": false,
+          "seat_limit": 25,
+          "waiting_list": true,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "blocks": [
+            { "text": "What you will do", "type": "heading" },
+            {
+              "text": [
+                {
+                  "text": "We start on paper. Only then we open Figma and build the same three screens with real components."
+                }
+              ],
+              "type": "text"
+            },
+            {
+              "text": "Figma is free for students. The check can take a day, so do it this week.",
+              "tone": "info",
+              "type": "note",
+              "title": "Make an account first"
+            },
+            {
+              "type": "question",
+              "answer": "Join the waiting list. When someone cancels, the next person gets an email.",
+              "question": "It is full. What now?"
+            }
+          ],
+          "schedule": [
+            {
+              "title": "Draw on paper",
+              "details": "Seminar hall",
+              "is_break": false,
+              "starts_at": "2027-01-21T04:15:00+00:00"
+            },
+            {
+              "title": "Build it in Figma",
+              "details": "Seminar hall",
+              "is_break": false,
+              "starts_at": "2027-01-21T05:15:00+00:00"
+            },
+            {
+              "title": "Lunch",
+              "details": "Canteen",
+              "is_break": true,
+              "starts_at": "2027-01-21T06:45:00+00:00"
+            },
+            {
+              "title": "Test it on each other",
+              "details": "Seminar hall",
+              "is_break": false,
+              "starts_at": "2027-01-21T07:30:00+00:00"
+            }
+          ],
+          "cover": null,
+          "seats": { "taken": 25, "google_count": null },
+          "festival": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/events?select=id,version,updated_at,slug,title,kind,summary,place,cover_key,starts_at,ends_at,registration,google_form_url,opens_at,closes_at,closed_by_hand,seat_limit,waiting_list,cancelled_at,cancel_reason,held_until,cover:media(bucket,path,alt,width,height),seats:event_seats(taken,google_count),festival:festival_events!festival_events_event_id_fkey(arena,festival_id),blocks,schedule:event_schedule(starts_at,title,details,is_break)&slug=eq.dristi&schedule.order=starts_at.asc&schedule.limit=100",
+      "body": "",
+      "answer": [
+        {
+          "id": 18,
+          "version": 17,
+          "updated_at": "2026-12-30T21:42:36.441502+00:00",
+          "slug": "dristi",
+          "title": "Dristi 4.0",
+          "kind": "festival",
+          "summary": "See what you can build in three days.",
+          "place": "Main hall",
+          "cover_key": "festival-color",
+          "starts_at": "2026-12-29T15:00:00+00:00",
+          "ends_at": "2027-01-01T00:00:00+00:00",
+          "registration": "none",
+          "google_form_url": null,
+          "opens_at": null,
+          "closes_at": null,
+          "closed_by_hand": false,
+          "seat_limit": null,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "blocks": [
+            {
+              "type": "question",
+              "answer": "No. You get a team code when you register. Enter it once on each phone or computer you use.",
+              "question": "Do we need an account?"
+            },
+            {
+              "type": "question",
+              "answer": "Yes. Register a team for each event. Each team has its own code.",
+              "question": "Can one person play in two events?"
+            },
+            {
+              "type": "question",
+              "answer": "Come to the front desk or write to us. We make a new code and the old one stops working.",
+              "question": "We lost our team code. What now?"
+            }
+          ],
+          "schedule": [],
+          "cover": null,
+          "seats": { "taken": 0, "google_count": null },
+          "festival": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/events?select=id,version,updated_at,slug,title,kind,summary,place,cover_key,starts_at,ends_at,registration,google_form_url,opens_at,closes_at,closed_by_hand,seat_limit,waiting_list,cancelled_at,cancel_reason,held_until,cover:media(bucket,path,alt,width,height),seats:event_seats(taken,google_count),festival:festival_events!festival_events_event_id_fkey(arena,festival_id),blocks,schedule:event_schedule(starts_at,title,details,is_break)&slug=eq.dristi-ctf&schedule.order=starts_at.asc&schedule.limit=100",
+      "body": "",
+      "answer": [
+        {
+          "id": 20,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "dristi-ctf",
+          "title": "Capture the Flag",
+          "kind": "ctf",
+          "summary": "Solve puzzles and find the hidden flags. Every flag moves you up.",
+          "place": "Computer lab",
+          "cover_key": "ctf-color",
+          "starts_at": "2026-12-30T16:00:00+00:00",
+          "ends_at": "2026-12-31T00:00:00+00:00",
+          "registration": "form",
+          "google_form_url": null,
+          "opens_at": "2026-12-05T18:00:00+00:00",
+          "closes_at": "2026-12-29T18:00:00+00:00",
+          "closed_by_hand": false,
+          "seat_limit": 40,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "blocks": [
+            {
+              "text": "Never attack the scoreboard or other teams. Only the challenges are targets.",
+              "tone": "warning",
+              "type": "note",
+              "title": "Play fair"
+            }
+          ],
+          "schedule": [
+            {
+              "title": "Start",
+              "details": "Computer lab",
+              "is_break": false,
+              "starts_at": "2026-12-30T16:00:00+00:00"
+            },
+            {
+              "title": "The board stops",
+              "details": "Computer lab",
+              "is_break": false,
+              "starts_at": "2026-12-31T00:00:00+00:00"
+            }
+          ],
+          "cover": null,
+          "seats": { "taken": 0, "google_count": null },
+          "festival": { "arena": "ctf", "festival_id": 18 }
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/events?select=id,version,updated_at,slug,title,kind,summary,place,cover_key,starts_at,ends_at,registration,google_form_url,opens_at,closes_at,closed_by_hand,seat_limit,waiting_list,cancelled_at,cancel_reason,held_until,cover:media(bucket,path,alt,width,height),seats:event_seats(taken,google_count),festival:festival_events!festival_events_event_id_fkey(arena,festival_id),blocks,schedule:event_schedule(starts_at,title,details,is_break)&slug=eq.dristi-games&schedule.order=starts_at.asc&schedule.limit=100",
+      "body": "",
+      "answer": [
+        {
+          "id": 21,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "dristi-games",
+          "title": "Games day",
+          "kind": "games",
+          "summary": "Three games, and one winner in each. A win gives three points.",
+          "place": "Seminar hall",
+          "cover_key": "games-color",
+          "starts_at": "2026-12-31T19:00:00+00:00",
+          "ends_at": "2027-01-01T00:00:00+00:00",
+          "registration": "form",
+          "google_form_url": null,
+          "opens_at": "2026-12-05T18:00:00+00:00",
+          "closes_at": "2026-12-31T18:00:00+00:00",
+          "closed_by_hand": false,
+          "seat_limit": 40,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "blocks": [
+            {
+              "text": [{ "text": "Be at your table ten minutes before your match." }],
+              "type": "text"
+            }
+          ],
+          "schedule": [
+            {
+              "title": "First matches",
+              "details": "Seminar hall",
+              "is_break": false,
+              "starts_at": "2026-12-31T19:00:00+00:00"
+            },
+            {
+              "title": "Finals",
+              "details": "Seminar hall",
+              "is_break": false,
+              "starts_at": "2026-12-31T22:00:00+00:00"
+            }
+          ],
+          "cover": null,
+          "seats": { "taken": 0, "google_count": null },
+          "festival": { "arena": "games", "festival_id": 18 }
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/events?select=id,version,updated_at,slug,title,kind,summary,place,cover_key,starts_at,ends_at,registration,google_form_url,opens_at,closes_at,closed_by_hand,seat_limit,waiting_list,cancelled_at,cancel_reason,held_until,cover:media(bucket,path,alt,width,height),seats:event_seats(taken,google_count),festival:festival_events!festival_events_event_id_fkey(arena,festival_id),blocks,schedule:event_schedule(starts_at,title,details,is_break)&slug=eq.dristi-hackathon&schedule.order=starts_at.asc&schedule.limit=100",
+      "body": "",
+      "answer": [
+        {
+          "id": 19,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "dristi-hackathon",
+          "title": "Hackathon",
+          "kind": "hackathon",
+          "summary": "Build a project in one night. Judges score what works, not the slides.",
+          "place": "Main hall",
+          "cover_key": "hackathon-color",
+          "starts_at": "2026-12-29T15:00:00+00:00",
+          "ends_at": "2026-12-30T15:00:00+00:00",
+          "registration": "form",
+          "google_form_url": null,
+          "opens_at": "2026-12-05T18:00:00+00:00",
+          "closes_at": "2026-12-28T18:00:00+00:00",
+          "closed_by_hand": false,
+          "seat_limit": 20,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "blocks": [
+            { "text": "How it works", "type": "heading" },
+            {
+              "text": [
+                {
+                  "text": "You get the topic at the opening. Build something that works, then show it on stage."
+                }
+              ],
+              "type": "text"
+            }
+          ],
+          "schedule": [
+            {
+              "title": "Opening and topic",
+              "details": "Main hall",
+              "is_break": false,
+              "starts_at": "2026-12-29T15:00:00+00:00"
+            },
+            {
+              "title": "Start building",
+              "details": "Computer lab",
+              "is_break": false,
+              "starts_at": "2026-12-29T16:00:00+00:00"
+            },
+            {
+              "title": "Teams show their work",
+              "details": "Main hall",
+              "is_break": false,
+              "starts_at": "2026-12-30T14:00:00+00:00"
+            }
+          ],
+          "cover": null,
+          "seats": { "taken": 0, "google_count": null },
+          "festival": { "arena": "hackathon", "festival_id": 18 }
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/events?select=id,version,updated_at,slug,title,kind,summary,place,cover_key,starts_at,ends_at,registration,google_form_url,opens_at,closes_at,closed_by_hand,seat_limit,waiting_list,cancelled_at,cancel_reason,held_until,cover:media(bucket,path,alt,width,height),seats:event_seats(taken,google_count),festival:festival_events!festival_events_event_id_fkey(arena,festival_id),blocks,schedule:event_schedule(starts_at,title,details,is_break)&slug=eq.first-website&schedule.order=starts_at.asc&schedule.limit=100",
+      "body": "",
+      "answer": [
+        {
+          "id": 6,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "first-website",
+          "title": "Build your first website",
+          "kind": "workshop",
+          "summary": "Make one page, style it and put it online before lunch.",
+          "place": "Computer lab",
+          "cover_key": "website-color",
+          "starts_at": "2027-01-28T04:15:00+00:00",
+          "ends_at": "2027-01-28T07:15:00+00:00",
+          "registration": "form",
+          "google_form_url": null,
+          "opens_at": "2026-12-28T03:15:00+00:00",
+          "closes_at": "2027-01-26T11:15:00+00:00",
+          "closed_by_hand": false,
+          "seat_limit": 40,
+          "waiting_list": true,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "blocks": [
+            { "text": "What you will do", "type": "heading" },
+            {
+              "text": [
+                {
+                  "text": "Write HTML and CSS by hand, add one small piece of JavaScript, then publish the page. No experience needed."
+                }
+              ],
+              "type": "text"
+            },
+            {
+              "text": "It stays online after the workshop, under your own name.",
+              "tone": "success",
+              "type": "note",
+              "title": "You keep the page"
+            },
+            {
+              "type": "question",
+              "answer": "Yes, if you have one. The lab has a few computers too.",
+              "question": "Do I need my own laptop?"
+            },
+            {
+              "type": "question",
+              "answer": "Yes. All our workshops are free for students of the college.",
+              "question": "Is it free?"
+            },
+            {
+              "type": "question",
+              "answer": "Yes, when you were checked in at the door.",
+              "question": "Will I get a certificate?"
+            }
+          ],
+          "schedule": [
+            {
+              "title": "Set up your laptop",
+              "details": "Computer lab",
+              "is_break": false,
+              "starts_at": "2027-01-28T04:15:00+00:00"
+            },
+            {
+              "title": "HTML and CSS",
+              "details": "Computer lab",
+              "is_break": false,
+              "starts_at": "2027-01-28T04:45:00+00:00"
+            },
+            {
+              "title": "Short break",
+              "details": "Canteen",
+              "is_break": true,
+              "starts_at": "2027-01-28T06:15:00+00:00"
+            },
+            {
+              "title": "Put it online",
+              "details": "Computer lab",
+              "is_break": false,
+              "starts_at": "2027-01-28T06:30:00+00:00"
+            }
+          ],
+          "cover": null,
+          "seats": { "taken": 28, "google_count": null },
+          "festival": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/events?select=id,version,updated_at,slug,title,kind,summary,place,cover_key,starts_at,ends_at,registration,google_form_url,opens_at,closes_at,closed_by_hand,seat_limit,waiting_list,cancelled_at,cancel_reason,held_until,cover:media(bucket,path,alt,width,height),seats:event_seats(taken,google_count),festival:festival_events!festival_events_event_id_fkey(arena,festival_id),blocks,schedule:event_schedule(starts_at,title,details,is_break)&slug=eq.first-year-hack-night&schedule.order=starts_at.asc&schedule.limit=100",
+      "body": "",
+      "answer": [
+        {
+          "id": 15,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "first-year-hack-night",
+          "title": "First-year hack night",
+          "kind": "hackathon",
+          "summary": "One evening to build something silly.",
+          "place": "Computer lab",
+          "cover_key": "hackathon-black",
+          "starts_at": "2026-09-02T10:15:00+00:00",
+          "ends_at": "2026-09-02T15:15:00+00:00",
+          "registration": "form",
+          "google_form_url": null,
+          "opens_at": "2026-08-13T03:15:00+00:00",
+          "closes_at": "2026-09-01T11:15:00+00:00",
+          "closed_by_hand": false,
+          "seat_limit": 40,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "blocks": [
+            {
+              "text": [
+                {
+                  "text": "Eleven teams, eleven silly things. The winner was a clock that is always late."
+                }
+              ],
+              "type": "text"
+            }
+          ],
+          "schedule": [],
+          "cover": null,
+          "seats": { "taken": 0, "google_count": null },
+          "festival": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/events?select=id,version,updated_at,slug,title,kind,summary,place,cover_key,starts_at,ends_at,registration,google_form_url,opens_at,closes_at,closed_by_hand,seat_limit,waiting_list,cancelled_at,cancel_reason,held_until,cover:media(bucket,path,alt,width,height),seats:event_seats(taken,google_count),festival:festival_events!festival_events_event_id_fkey(arena,festival_id),blocks,schedule:event_schedule(starts_at,title,details,is_break)&slug=eq.games-day&schedule.order=starts_at.asc&schedule.limit=100",
+      "body": "",
+      "answer": [
+        {
+          "id": 10,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "games-day",
+          "title": "Games day",
+          "kind": "games",
+          "summary": "Chess, football on a screen and one very old arcade machine.",
+          "place": "Seminar hall",
+          "cover_key": "games-color",
+          "starts_at": "2027-02-14T06:15:00+00:00",
+          "ends_at": "2027-02-14T11:15:00+00:00",
+          "registration": "none",
+          "google_form_url": null,
+          "opens_at": null,
+          "closes_at": null,
+          "closed_by_hand": false,
+          "seat_limit": null,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "blocks": [
+            { "text": "Just come by", "type": "heading" },
+            {
+              "text": [
+                {
+                  "text": "No sign-up needed. Write your name on the board at the door and you are in the next round."
+                }
+              ],
+              "type": "text"
+            },
+            {
+              "type": "question",
+              "answer": "Yes. Put your name on it.",
+              "question": "Can I bring my own controller?"
+            }
+          ],
+          "schedule": [],
+          "cover": null,
+          "seats": { "taken": 0, "google_count": null },
+          "festival": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/events?select=id,version,updated_at,slug,title,kind,summary,place,cover_key,starts_at,ends_at,registration,google_form_url,opens_at,closes_at,closed_by_hand,seat_limit,waiting_list,cancelled_at,cancel_reason,held_until,cover:media(bucket,path,alt,width,height),seats:event_seats(taken,google_count),festival:festival_events!festival_events_event_id_fkey(arena,festival_id),blocks,schedule:event_schedule(starts_at,title,details,is_break)&slug=eq.laptop-clinic&schedule.order=starts_at.asc&schedule.limit=100",
+      "body": "",
+      "answer": [
+        {
+          "id": 8,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "laptop-clinic",
+          "title": "Laptop clinic",
+          "kind": "other",
+          "summary": "Bring a slow laptop and leave with a faster one.",
+          "place": "Room next to the canteen",
+          "cover_key": "hardware-color",
+          "starts_at": "2027-01-09T06:15:00+00:00",
+          "ends_at": "2027-01-09T09:15:00+00:00",
+          "registration": "form",
+          "google_form_url": null,
+          "opens_at": "2026-12-19T03:15:00+00:00",
+          "closes_at": "2027-01-08T11:15:00+00:00",
+          "closed_by_hand": false,
+          "seat_limit": 12,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "blocks": [
+            { "text": "What we can do", "type": "heading" },
+            {
+              "type": "list",
+              "items": [
+                [{ "text": "Clean the fan" }],
+                [{ "text": "Remove programs you never use" }],
+                [{ "text": "Set up a backup" }]
+              ],
+              "ordered": false
+            },
+            {
+              "text": "We are careful, but we cannot bring back a file that has no copy.",
+              "tone": "danger",
+              "type": "note",
+              "title": "Save your files first"
+            }
+          ],
+          "schedule": [],
+          "cover": null,
+          "seats": { "taken": 12, "google_count": null },
+          "festival": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/events?select=id,version,updated_at,slug,title,kind,summary,place,cover_key,starts_at,ends_at,registration,google_form_url,opens_at,closes_at,closed_by_hand,seat_limit,waiting_list,cancelled_at,cancel_reason,held_until,cover:media(bucket,path,alt,width,height),seats:event_seats(taken,google_count),festival:festival_events!festival_events_event_id_fkey(arena,festival_id),blocks,schedule:event_schedule(starts_at,title,details,is_break)&slug=eq.later-talk&schedule.order=starts_at.asc&schedule.limit=100",
+      "body": "",
+      "answer": [
+        {
+          "id": 2,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "later-talk",
+          "title": "A talk about careers",
+          "kind": "talk",
+          "summary": "Three former students tell how they found their first job.",
+          "place": "Seminar hall",
+          "cover_key": "career-color",
+          "starts_at": "2027-02-09T08:15:00+00:00",
+          "ends_at": "2027-02-09T10:15:00+00:00",
+          "registration": "form",
+          "google_form_url": null,
+          "opens_at": "2027-01-20T03:15:00+00:00",
+          "closes_at": "2027-02-08T11:15:00+00:00",
+          "closed_by_hand": false,
+          "seat_limit": 80,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "blocks": [
+            { "text": "What you will hear", "type": "heading" },
+            {
+              "text": [
+                {
+                  "text": "Each speaker has fifteen minutes. After that you can ask anything, also about money and bad days."
+                }
+              ],
+              "type": "text"
+            },
+            {
+              "type": "question",
+              "answer": "Yes. Post it in the help channel on Discord.",
+              "question": "Can I ask my question before the talk?"
+            }
+          ],
+          "schedule": [
+            {
+              "title": "Three short talks",
+              "details": "Seminar hall",
+              "is_break": false,
+              "starts_at": "2027-02-09T08:15:00+00:00"
+            },
+            {
+              "title": "Your questions",
+              "details": "Seminar hall",
+              "is_break": false,
+              "starts_at": "2027-02-09T09:15:00+00:00"
+            }
+          ],
+          "cover": null,
+          "seats": { "taken": 0, "google_count": null },
+          "festival": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/events?select=id,version,updated_at,slug,title,kind,summary,place,cover_key,starts_at,ends_at,registration,google_form_url,opens_at,closes_at,closed_by_hand,seat_limit,waiting_list,cancelled_at,cancel_reason,held_until,cover:media(bucket,path,alt,width,height),seats:event_seats(taken,google_count),festival:festival_events!festival_events_event_id_fkey(arena,festival_id),blocks,schedule:event_schedule(starts_at,title,details,is_break)&slug=eq.no-such-thing&schedule.order=starts_at.asc&schedule.limit=100",
+      "body": "",
+      "answer": []
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/events?select=id,version,updated_at,slug,title,kind,summary,place,cover_key,starts_at,ends_at,registration,google_form_url,opens_at,closes_at,closed_by_hand,seat_limit,waiting_list,cancelled_at,cancel_reason,held_until,cover:media(bucket,path,alt,width,height),seats:event_seats(taken,google_count),festival:festival_events!festival_events_event_id_fkey(arena,festival_id),blocks,schedule:event_schedule(starts_at,title,details,is_break)&slug=eq.open-day&schedule.order=starts_at.asc&schedule.limit=100",
+      "body": "",
+      "answer": [
+        {
+          "id": 11,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "open-day",
+          "title": "Club open day",
+          "kind": "festival",
+          "summary": "See what we build, try it and meet the people behind it.",
+          "place": "College ground",
+          "cover_key": "festival-color",
+          "starts_at": "2027-03-11T05:15:00+00:00",
+          "ends_at": "2027-03-11T10:15:00+00:00",
+          "registration": "none",
+          "google_form_url": null,
+          "opens_at": null,
+          "closes_at": null,
+          "closed_by_hand": false,
+          "seat_limit": null,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "blocks": [
+            { "text": "What is there to see", "type": "heading" },
+            {
+              "type": "list",
+              "items": [
+                [{ "text": "Twelve student projects you can touch" }],
+                [{ "text": "A robot that waters plants" }],
+                [{ "text": "Short talks every hour" }]
+              ],
+              "ordered": false
+            }
+          ],
+          "schedule": [],
+          "cover": null,
+          "seats": { "taken": 0, "google_count": null },
+          "festival": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/events?select=id,version,updated_at,slug,title,kind,summary,place,cover_key,starts_at,ends_at,registration,google_form_url,opens_at,closes_at,closed_by_hand,seat_limit,waiting_list,cancelled_at,cancel_reason,held_until,cover:media(bucket,path,alt,width,height),seats:event_seats(taken,google_count),festival:festival_events!festival_events_event_id_fkey(arena,festival_id),blocks,schedule:event_schedule(starts_at,title,details,is_break)&slug=eq.open-workshop&schedule.order=starts_at.asc&schedule.limit=100",
+      "body": "",
+      "answer": [
+        {
+          "id": 1,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "open-workshop",
+          "title": "Python from zero",
+          "kind": "workshop",
+          "summary": "Write your first small program and take it home.",
+          "place": "Computer lab",
+          "cover_key": "python-color",
+          "starts_at": "2027-01-14T04:15:00+00:00",
+          "ends_at": "2027-01-14T07:15:00+00:00",
+          "registration": "form",
+          "google_form_url": null,
+          "opens_at": "2026-12-29T18:34:13.031307+00:00",
+          "closes_at": "2027-01-13T11:15:00+00:00",
+          "closed_by_hand": false,
+          "seat_limit": 30,
+          "waiting_list": true,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "blocks": [
+            { "text": "What you will do", "type": "heading" },
+            {
+              "text": [
+                {
+                  "text": "Start with one line that says hello, then build a small quiz that keeps score. No experience needed."
+                }
+              ],
+              "type": "text"
+            },
+            {
+              "type": "list",
+              "items": [
+                [{ "text": "Variables, questions and answers" }],
+                [{ "text": "Choices with if and else" }],
+                [{ "text": "A loop that asks again" }]
+              ],
+              "ordered": false
+            },
+            {
+              "text": "The lab has few free sockets, so come with a full battery.",
+              "tone": "info",
+              "type": "note",
+              "title": "Bring a charger"
+            },
+            {
+              "type": "question",
+              "answer": "Yes, if you have one. The lab has a few computers too.",
+              "question": "Do I need my own laptop?"
+            },
+            {
+              "type": "question",
+              "answer": "Yes. All our workshops are free for students of the college.",
+              "question": "Is it free?"
+            }
+          ],
+          "schedule": [
+            {
+              "title": "Set up your laptop",
+              "details": "Computer lab",
+              "is_break": false,
+              "starts_at": "2027-01-14T04:15:00+00:00"
+            },
+            {
+              "title": "Your first program",
+              "details": "Computer lab",
+              "is_break": false,
+              "starts_at": "2027-01-14T04:45:00+00:00"
+            },
+            {
+              "title": "Short break",
+              "details": "Canteen",
+              "is_break": true,
+              "starts_at": "2027-01-14T05:45:00+00:00"
+            },
+            {
+              "title": "Build a quiz",
+              "details": "Computer lab",
+              "is_break": false,
+              "starts_at": "2027-01-14T06:00:00+00:00"
+            }
+          ],
+          "cover": null,
+          "seats": { "taken": 0, "google_count": null },
+          "festival": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/events?select=id,version,updated_at,slug,title,kind,summary,place,cover_key,starts_at,ends_at,registration,google_form_url,opens_at,closes_at,closed_by_hand,seat_limit,waiting_list,cancelled_at,cancel_reason,held_until,cover:media(bucket,path,alt,width,height),seats:event_seats(taken,google_count),festival:festival_events!festival_events_event_id_fkey(arena,festival_id),blocks,schedule:event_schedule(starts_at,title,details,is_break)&slug=eq.past-workshop&schedule.order=starts_at.asc&schedule.limit=100",
+      "body": "",
+      "answer": [
+        {
+          "id": 3,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "past-workshop",
+          "title": "Git basics",
+          "kind": "workshop",
+          "summary": "Save your work, go back in time and share it with a team.",
+          "place": "Computer lab",
+          "cover_key": "git-and-github-color",
+          "starts_at": "2026-12-01T04:15:00+00:00",
+          "ends_at": "2026-12-01T07:15:00+00:00",
+          "registration": "form",
+          "google_form_url": null,
+          "opens_at": "2026-11-11T03:15:00+00:00",
+          "closes_at": "2026-11-30T11:15:00+00:00",
+          "closed_by_hand": false,
+          "seat_limit": 30,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "blocks": [
+            { "text": "What we did", "type": "heading" },
+            {
+              "text": [
+                { "text": "Everyone made a repository, broke it on purpose and repaired it again." }
+              ],
+              "type": "text"
+            }
+          ],
+          "schedule": [],
+          "cover": null,
+          "seats": { "taken": 0, "google_count": null },
+          "festival": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/events?select=id,version,updated_at,slug,title,kind,summary,place,cover_key,starts_at,ends_at,registration,google_form_url,opens_at,closes_at,closed_by_hand,seat_limit,waiting_list,cancelled_at,cancel_reason,held_until,cover:media(bucket,path,alt,width,height),seats:event_seats(taken,google_count),festival:festival_events!festival_events_event_id_fkey(arena,festival_id),blocks,schedule:event_schedule(starts_at,title,details,is_break)&slug=eq.project-demonstration&schedule.order=starts_at.asc&schedule.limit=100",
+      "body": "",
+      "answer": [
+        {
+          "id": 12,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "project-demonstration",
+          "title": "Project demonstration",
+          "kind": "other",
+          "summary": "Teams show what they made this semester.",
+          "place": "Main hall",
+          "cover_key": "project-demo-color",
+          "starts_at": "2027-01-06T05:15:00+00:00",
+          "ends_at": "2027-01-06T09:15:00+00:00",
+          "registration": "form",
+          "google_form_url": null,
+          "opens_at": "2026-12-11T03:15:00+00:00",
+          "closes_at": "2026-12-29T11:15:00+00:00",
+          "closed_by_hand": false,
+          "seat_limit": 50,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "blocks": [
+            { "text": "For visitors", "type": "heading" },
+            {
+              "text": [
+                {
+                  "text": "Sign-up for teams is closed. You can still come and watch, the doors are open for everyone."
+                }
+              ],
+              "type": "text"
+            }
+          ],
+          "schedule": [
+            {
+              "title": "Doors open",
+              "details": "Main hall",
+              "is_break": false,
+              "starts_at": "2027-01-06T05:15:00+00:00"
+            },
+            {
+              "title": "Everyone votes",
+              "details": "Main hall",
+              "is_break": false,
+              "starts_at": "2027-01-06T08:15:00+00:00"
+            }
+          ],
+          "cover": null,
+          "seats": { "taken": 0, "google_count": null },
+          "festival": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/events?select=id,version,updated_at,slug,title,kind,summary,place,cover_key,starts_at,ends_at,registration,google_form_url,opens_at,closes_at,closed_by_hand,seat_limit,waiting_list,cancelled_at,cancel_reason,held_until,cover:media(bucket,path,alt,width,height),seats:event_seats(taken,google_count),festival:festival_events!festival_events_event_id_fkey(arena,festival_id),blocks,schedule:event_schedule(starts_at,title,details,is_break)&slug=eq.summer-games&schedule.order=starts_at.asc&schedule.limit=100",
+      "body": "",
+      "answer": [
+        {
+          "id": 16,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "summer-games",
+          "title": "Summer games day",
+          "kind": "games",
+          "summary": "Forty players, one cup.",
+          "place": "Seminar hall",
+          "cover_key": "fifa-color",
+          "starts_at": "2026-07-24T06:15:00+00:00",
+          "ends_at": "2026-07-24T11:15:00+00:00",
+          "registration": "none",
+          "google_form_url": null,
+          "opens_at": null,
+          "closes_at": null,
+          "closed_by_hand": false,
+          "seat_limit": null,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "blocks": [
+            {
+              "text": [
+                {
+                  "text": "The final went to extra time. Nobody remembers the score, everybody remembers the noise."
+                }
+              ],
+              "type": "text"
+            }
+          ],
+          "schedule": [],
+          "cover": null,
+          "seats": { "taken": 0, "google_count": null },
+          "festival": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/events?select=id,version,updated_at,slug,title,kind,summary,place,cover_key,starts_at,ends_at,registration,google_form_url,opens_at,closes_at,closed_by_hand,seat_limit,waiting_list,cancelled_at,cancel_reason,held_until,cover:media(bucket,path,alt,width,height),seats:event_seats(taken,google_count),festival:festival_events!festival_events_event_id_fkey(arena,festival_id),blocks,schedule:event_schedule(starts_at,title,details,is_break)&slug=eq.talk-night&schedule.order=starts_at.asc&schedule.limit=100",
+      "body": "",
+      "answer": [
+        {
+          "id": 13,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "talk-night",
+          "title": "Talk night",
+          "kind": "talk",
+          "summary": "Three students, three short talks.",
+          "place": "Main hall",
+          "cover_key": "talk-black",
+          "starts_at": "2026-11-21T11:15:00+00:00",
+          "ends_at": "2026-11-21T13:15:00+00:00",
+          "registration": "none",
+          "google_form_url": null,
+          "opens_at": null,
+          "closes_at": null,
+          "closed_by_hand": false,
+          "seat_limit": null,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "blocks": [
+            {
+              "text": [
+                {
+                  "text": "About fonts, about fixing an old radio, and about saying no to a project."
+                }
+              ],
+              "type": "text"
+            }
+          ],
+          "schedule": [],
+          "cover": null,
+          "seats": { "taken": 0, "google_count": null },
+          "festival": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/events?select=id,version,updated_at,slug,title,kind,summary,place,cover_key,starts_at,ends_at,registration,google_form_url,opens_at,closes_at,closed_by_hand,seat_limit,waiting_list,cancelled_at,cancel_reason,held_until,cover:media(bucket,path,alt,width,height),seats:event_seats(taken,google_count),festival:festival_events!festival_events_event_id_fkey(arena,festival_id),blocks,schedule:event_schedule(starts_at,title,details,is_break)&slug=eq.test-ctf&schedule.order=starts_at.asc&schedule.limit=100",
+      "body": "",
+      "answer": [
+        {
+          "id": 5,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "test-ctf",
+          "title": "Practice CTF",
+          "kind": "ctf",
+          "summary": "Small puzzles for beginners. Play alone or with up to three friends.",
+          "place": "Online",
+          "cover_key": "ctf-color",
+          "starts_at": "2027-01-02T05:15:00+00:00",
+          "ends_at": "2027-01-02T11:15:00+00:00",
+          "registration": "form",
+          "google_form_url": null,
+          "opens_at": "2026-12-29T18:34:13.031307+00:00",
+          "closes_at": "2026-12-31T18:00:00+00:00",
+          "closed_by_hand": false,
+          "seat_limit": 60,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "blocks": [
+            { "text": "How it works", "type": "heading" },
+            {
+              "type": "list",
+              "items": [
+                [{ "text": "Make a team of one to four people" }],
+                [{ "text": "Solve a puzzle and find its flag" }],
+                [{ "text": "Send the flag and watch the board" }]
+              ],
+              "ordered": true
+            },
+            {
+              "text": "Never attack the scoreboard or other teams. Only the challenges are targets.",
+              "tone": "warning",
+              "type": "note",
+              "title": "Play fair"
+            },
+            {
+              "type": "question",
+              "answer": "Yes. The first three puzzles are made for you. Read the guide \"Your first CTF\" before you come.",
+              "question": "I have never played. Can I join?"
+            }
+          ],
+          "schedule": [
+            {
+              "title": "Start, all puzzles open",
+              "details": "Online",
+              "is_break": false,
+              "starts_at": "2027-01-02T05:15:00+00:00"
+            },
+            {
+              "title": "The board is hidden",
+              "details": "Online",
+              "is_break": false,
+              "starts_at": "2027-01-02T10:45:00+00:00"
+            },
+            {
+              "title": "Results",
+              "details": "Online",
+              "is_break": false,
+              "starts_at": "2027-01-02T11:15:00+00:00"
+            }
+          ],
+          "cover": null,
+          "seats": { "taken": 0, "google_count": null },
+          "festival": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/events?select=id,version,updated_at,slug,title,kind,summary,place,cover_key,starts_at,ends_at,registration,google_form_url,opens_at,closes_at,closed_by_hand,seat_limit,waiting_list,cancelled_at,cancel_reason,held_until,cover:media(bucket,path,alt,width,height),seats:event_seats(taken,google_count),festival:festival_events!festival_events_event_id_fkey(arena,festival_id),blocks,schedule:event_schedule(starts_at,title,details,is_break)&slug=eq.winter-hackathon&schedule.order=starts_at.asc&schedule.limit=100",
+      "body": "",
+      "answer": [
+        {
+          "id": 9,
+          "version": 1,
+          "updated_at": "2026-12-30T18:34:13.031307+00:00",
+          "slug": "winter-hackathon",
+          "title": "Winter hackathon",
+          "kind": "hackathon",
+          "summary": "Two days, one idea and a team of up to four.",
+          "place": "Main hall",
+          "cover_key": "hackathon-color",
+          "starts_at": "2027-02-04T04:15:00+00:00",
+          "ends_at": "2027-02-05T12:15:00+00:00",
+          "registration": "google",
+          "google_form_url": "https://forms.gle/made-up-example",
+          "opens_at": "2026-12-26T03:15:00+00:00",
+          "closes_at": "2027-01-30T11:15:00+00:00",
+          "closed_by_hand": false,
+          "seat_limit": 100,
+          "waiting_list": false,
+          "cancelled_at": null,
+          "cancel_reason": null,
+          "held_until": null,
+          "blocks": [
+            { "text": "How the two days work", "type": "heading" },
+            {
+              "text": [
+                {
+                  "text": "You get the topic at the opening. Build something that works, then show it on stage in five minutes."
+                }
+              ],
+              "type": "text"
+            },
+            {
+              "type": "list",
+              "items": [
+                [{ "text": "Food and tea are there on both days" }],
+                [{ "text": "The hall stays open until 22:00" }],
+                [{ "text": "Mentors walk around and help" }]
+              ],
+              "ordered": false
+            },
+            {
+              "type": "question",
+              "answer": "Yes. We help people find each other in the first half hour.",
+              "question": "I have no team. Can I still come?"
+            },
+            {
+              "type": "question",
+              "answer": "No. A tested design or a small device is fine too.",
+              "question": "Do we have to write code?"
+            }
+          ],
+          "schedule": [
+            {
+              "title": "Opening and topic",
+              "details": "Main hall",
+              "is_break": false,
+              "starts_at": "2027-02-04T04:15:00+00:00"
+            },
+            {
+              "title": "Find a team, start building",
+              "details": "Main hall",
+              "is_break": false,
+              "starts_at": "2027-02-04T05:15:00+00:00"
+            },
+            {
+              "title": "Dinner",
+              "details": "Canteen",
+              "is_break": true,
+              "starts_at": "2027-02-04T13:15:00+00:00"
+            },
+            {
+              "title": "Tea and a short check",
+              "details": "Main hall",
+              "is_break": true,
+              "starts_at": "2027-02-05T03:15:00+00:00"
+            },
+            {
+              "title": "Teams show their work",
+              "details": "Main hall",
+              "is_break": false,
+              "starts_at": "2027-02-05T09:15:00+00:00"
+            },
+            {
+              "title": "Winners",
+              "details": "Main hall",
+              "is_break": false,
+              "starts_at": "2027-02-05T11:45:00+00:00"
+            }
+          ],
+          "cover": null,
+          "seats": { "taken": 0, "google_count": 34 },
+          "festival": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/events?select=media!inner(id,bucket,store,path,alt,width,height)&order=starts_at.desc&limit=6",
+      "body": "",
+      "answer": []
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/events?select=slug,title,settings:festival_settings(edition,countdown_on,countdown_to,countdown_words,after_words,details_shown,opened_at)&id=eq.18",
+      "body": "",
+      "answer": { "slug": "dristi", "title": "Dristi 4.0", "settings": null }
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/festival_events?select=arena,team_size,event:events!festival_events_event_id_fkey(slug,seat_limit,teams(count))&festival_id=eq.18",
+      "body": "",
+      "answer": [
+        {
+          "arena": "hackathon",
+          "team_size": 4,
+          "event": { "slug": "dristi-hackathon", "teams": [{ "count": 6 }], "seat_limit": 20 }
+        },
+        {
+          "arena": "ctf",
+          "team_size": 4,
+          "event": { "slug": "dristi-ctf", "teams": [{ "count": 7 }], "seat_limit": 40 }
+        },
+        {
+          "arena": "games",
+          "team_size": 5,
+          "event": { "slug": "dristi-games", "teams": [{ "count": 6 }], "seat_limit": 40 }
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/festival_events?select=team_size,scoring,event:events!festival_events_event_id_fkey(slug,seat_limit,teams(count))&festival_id=is.null&order=event_id.desc&limit=50",
+      "body": "",
+      "answer": []
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/home_photos?select=place,media!inner(id,bucket,store,path,alt,width,height,photos(album:albums!inner(slug,title)))&order=place.asc&limit=3",
+      "body": "",
+      "answer": []
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/home_strip?select=label,message,button_label,link,starts_at,ends_at",
+      "body": "",
+      "answer": [
+        {
+          "label": "Open now",
+          "message": "Sign-up for Build your first website is open. Beginners are welcome.",
+          "button_label": "Save a seat",
+          "link": "/events/first-website",
+          "starts_at": null,
+          "ends_at": "2027-01-26T11:15:00+00:00"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/home_strip_base?select=shown,empty_text",
+      "body": "",
+      "answer": {
+        "shown": true,
+        "empty_text": "No event on the calendar right now. Join our Discord to hear about new ones."
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/media?select=id,bucket,path,alt,width,height&id=in.(1)&bucket=eq.site&limit=1",
+      "body": "",
+      "answer": [
+        {
+          "id": 1,
+          "bucket": "site",
+          "path": "made-up/lab.webp",
+          "alt": "Three desks with laptops in front of a large window",
+          "width": 1200,
+          "height": 675
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/notices?select=id,title,message,button_label,link,starts_at,ends_at&order=starts_at.desc&limit=10",
+      "body": "",
+      "answer": [
+        {
+          "id": 1,
+          "title": "Hackathon sign-up is open",
+          "message": "Teams of up to four. Two days, one idea, free food.",
+          "button_label": "See the event",
+          "link": "/events/winter-hackathon",
+          "starts_at": "2026-12-29T03:15:00+00:00",
+          "ends_at": "2027-01-30T11:15:00+00:00"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/pages?select=slug,title,in_menu,words_changed_at&order=title.asc&limit=100",
+      "body": "",
+      "answer": [
+        {
+          "slug": "house-rules",
+          "title": "House rules",
+          "in_menu": true,
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/pages?select=slug,title,theme,blocks&slug=eq.draft-page",
+      "body": "",
+      "answer": []
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/pages?select=slug,title,theme,blocks&slug=eq.events/no/such/page",
+      "body": "",
+      "answer": []
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/pages?select=slug,title,theme,blocks&slug=eq.house-rules",
+      "body": "",
+      "answer": [
+        {
+          "slug": "house-rules",
+          "title": "House rules",
+          "theme": "community",
+          "blocks": [
+            {
+              "text": [{ "text": "Four rules that make the club a good place for everyone." }],
+              "type": "text"
+            },
+            {
+              "type": "list",
+              "items": [
+                [{ "text": "Be kind, also when you are right" }],
+                [{ "text": "Help beginners first" }],
+                [{ "text": "Leave the room cleaner than it was" }],
+                [{ "text": "Ask before you take a photo" }]
+              ],
+              "ordered": true
+            },
+            {
+              "text": "Talk to anyone from the team. It stays between you.",
+              "tone": "info",
+              "type": "note",
+              "title": "Something went wrong?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/pages?select=slug,title,theme,blocks&slug=eq.members",
+      "body": "",
+      "answer": []
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/pages?select=slug,title,theme,blocks&slug=eq.no-such-page",
+      "body": "",
+      "answer": []
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/pages?select=slug,title,theme,blocks&slug=eq.no-such-thing",
+      "body": "",
+      "answer": []
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/pages?select=slug,title,theme,blocks&slug=eq.notices",
+      "body": "",
+      "answer": []
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/pages?select=slug,title,theme,blocks&slug=eq.notices/3",
+      "body": "",
+      "answer": []
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/pages?select=slug,title,theme,blocks&slug=eq.privacy",
+      "body": "",
+      "answer": []
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/photos?select=media!inner(id,bucket,store,path,alt,width,height),album:albums!inner(slug,title)&order=media_id.desc&limit=12",
+      "body": "",
+      "answer": []
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/posts?select=id,slug,title,summary,theme,level,reading_minutes,author_name,by_community,published_at,words_changed_at,cover_key,cover:media(bucket,path,alt,width,height)&kind=eq.article&order=published_at.desc&limit=200",
+      "body": "",
+      "answer": [
+        {
+          "id": 12,
+          "slug": "what-we-learned-running-a-ctf",
+          "title": "What we learned running a CTF",
+          "summary": "Three mistakes and how we fixed them.",
+          "theme": "story",
+          "level": "all",
+          "reading_minutes": 5,
+          "author_name": "Mira Chautari",
+          "by_community": false,
+          "published_at": "2026-12-28T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "ctf-color",
+          "cover": null
+        },
+        {
+          "id": 18,
+          "slug": "winter-hackathon-is-open",
+          "title": "The winter hackathon is open",
+          "summary": "Rules, teams and how to register.",
+          "theme": "news",
+          "level": "all",
+          "reading_minutes": 2,
+          "author_name": "Mira Chautari",
+          "by_community": false,
+          "published_at": "2026-12-27T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "news-color",
+          "cover": null
+        },
+        {
+          "id": 13,
+          "slug": "your-first-api",
+          "title": "Your first API in an afternoon",
+          "summary": "A small server that returns something useful.",
+          "theme": "how-to",
+          "level": "all",
+          "reading_minutes": 9,
+          "author_name": "Sujal Bijuli",
+          "by_community": false,
+          "published_at": "2026-12-23T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "backend-color",
+          "cover": null
+        },
+        {
+          "id": 14,
+          "slug": "better-prompts",
+          "title": "Prompts that give you better answers",
+          "summary": "Say who it is for, then show one example.",
+          "theme": "how-to",
+          "level": "all",
+          "reading_minutes": 6,
+          "author_name": "Mira Chautari",
+          "by_community": false,
+          "published_at": "2026-12-18T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "prompt-engineering-color",
+          "cover": null
+        },
+        {
+          "id": 15,
+          "slug": "why-our-site-has-a-mascot",
+          "title": "Why our site has a mascot",
+          "summary": "A face is easier to remember than a logo.",
+          "theme": "opinion",
+          "level": "all",
+          "reading_minutes": 3,
+          "author_name": "Sujal Bijuli",
+          "by_community": false,
+          "published_at": "2026-12-12T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "opinion-color",
+          "cover": null
+        },
+        {
+          "id": 16,
+          "slug": "first-internship",
+          "title": "From classroom to first internship",
+          "summary": "What helped, and what did not.",
+          "theme": "interview",
+          "level": "all",
+          "reading_minutes": 7,
+          "author_name": "Mira Chautari",
+          "by_community": false,
+          "published_at": "2026-12-05T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "interview-black",
+          "cover": null
+        },
+        {
+          "id": 17,
+          "slug": "python-or-javascript",
+          "title": "Python or JavaScript first?",
+          "summary": "Pick the one you can show a friend.",
+          "theme": "opinion",
+          "level": "all",
+          "reading_minutes": 4,
+          "author_name": "Sujal Bijuli",
+          "by_community": false,
+          "published_at": "2026-11-28T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "javascript-color",
+          "cover": null
+        },
+        {
+          "id": 19,
+          "slug": "a-night-in-the-lab",
+          "title": "A night in the lab",
+          "summary": "Eleven teams, one coffee machine.",
+          "theme": "story",
+          "level": "all",
+          "reading_minutes": 6,
+          "author_name": "Sujal Bijuli",
+          "by_community": false,
+          "published_at": "2026-11-14T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "story-color",
+          "cover": {
+            "alt": "Three desks with laptops in front of a large window",
+            "path": "made-up/lab.webp",
+            "width": 1200,
+            "bucket": "site",
+            "height": 675
+          }
+        },
+        {
+          "id": 20,
+          "slug": "how-we-plan-a-workshop",
+          "title": "How we plan a workshop",
+          "summary": "Four weeks, one page and a lot of tea.",
+          "theme": "how-to",
+          "level": "all",
+          "reading_minutes": 5,
+          "author_name": "Mira Chautari",
+          "by_community": false,
+          "published_at": "2026-10-02T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "how-to-black",
+          "cover": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/posts?select=id,slug,title,summary,theme,level,reading_minutes,author_name,by_community,published_at,words_changed_at,cover_key,cover:media(bucket,path,alt,width,height)&kind=eq.guide&order=published_at.desc&limit=200",
+      "body": "",
+      "answer": [
+        {
+          "id": 1,
+          "slug": "your-first-ctf",
+          "title": "Your first CTF",
+          "summary": "Find a flag, then submit it.",
+          "theme": "events",
+          "level": "beginner",
+          "reading_minutes": 8,
+          "author_name": "Mira Chautari",
+          "by_community": false,
+          "published_at": "2026-12-25T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "ctf-color",
+          "cover": null
+        },
+        {
+          "id": 2,
+          "slug": "prepare-for-a-hackathon",
+          "title": "Prepare for a hackathon",
+          "summary": "What to bring and how to plan one night.",
+          "theme": "events",
+          "level": "all",
+          "reading_minutes": 6,
+          "author_name": "Sujal Bijuli",
+          "by_community": false,
+          "published_at": "2026-12-17T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "hackathon-black",
+          "cover": null
+        },
+        {
+          "id": 3,
+          "slug": "git-in-ten-minutes",
+          "title": "Git in ten minutes",
+          "summary": "Save your work and share it with a team.",
+          "theme": "code",
+          "level": "beginner",
+          "reading_minutes": 10,
+          "author_name": "Mira Chautari",
+          "by_community": false,
+          "published_at": "2026-12-10T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "git-and-github-color",
+          "cover": null
+        },
+        {
+          "id": 4,
+          "slug": "rules-for-the-games-day",
+          "title": "Rules for the games day",
+          "summary": "Match times, teams and fair play.",
+          "theme": "events",
+          "level": "all",
+          "reading_minutes": 4,
+          "author_name": "Sujal Bijuli",
+          "by_community": false,
+          "published_at": "2026-12-03T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "board-games-color",
+          "cover": null
+        },
+        {
+          "id": 5,
+          "slug": "show-your-project",
+          "title": "Show your project",
+          "summary": "Explain what you built in five minutes.",
+          "theme": "design",
+          "level": "all",
+          "reading_minutes": 7,
+          "author_name": "Mira Chautari",
+          "by_community": false,
+          "published_at": "2026-11-26T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "project-demo-color",
+          "cover": null
+        },
+        {
+          "id": 6,
+          "slug": "put-a-site-online",
+          "title": "Put a site online",
+          "summary": "From your laptop to a public link.",
+          "theme": "code",
+          "level": "intermediate",
+          "reading_minutes": 12,
+          "author_name": "Sujal Bijuli",
+          "by_community": false,
+          "published_at": "2026-11-12T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "cloud-color",
+          "cover": null
+        },
+        {
+          "id": 7,
+          "slug": "colors-people-can-read",
+          "title": "Colors people can read",
+          "summary": "Check your contrast in two minutes.",
+          "theme": "design",
+          "level": "all",
+          "reading_minutes": 5,
+          "author_name": "Mira Chautari",
+          "by_community": false,
+          "published_at": "2026-10-29T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "ui-and-ux-black",
+          "cover": null
+        },
+        {
+          "id": 8,
+          "slug": "set-up-python",
+          "title": "Set up Python",
+          "summary": "One version, one folder, no surprises.",
+          "theme": "code",
+          "level": "beginner",
+          "reading_minutes": 9,
+          "author_name": "Sujal Bijuli",
+          "by_community": false,
+          "published_at": "2026-10-12T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "python-black",
+          "cover": null
+        },
+        {
+          "id": 9,
+          "slug": "ask-a-good-question",
+          "title": "Ask a good question",
+          "summary": "Get help faster on Discord.",
+          "theme": "events",
+          "level": "all",
+          "reading_minutes": 3,
+          "author_name": "Mira Chautari",
+          "by_community": false,
+          "published_at": "2026-09-22T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "study-group-color",
+          "cover": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/posts?select=id,slug,title,summary,theme,level,reading_minutes,author_name,by_community,published_at,words_changed_at,cover_key,cover:media(bucket,path,alt,width,height),blocks&kind=eq.article&slug=eq.a-night-in-the-lab",
+      "body": "",
+      "answer": [
+        {
+          "id": 19,
+          "slug": "a-night-in-the-lab",
+          "title": "A night in the lab",
+          "summary": "Eleven teams, one coffee machine.",
+          "theme": "story",
+          "level": "all",
+          "reading_minutes": 6,
+          "author_name": "Sujal Bijuli",
+          "by_community": false,
+          "published_at": "2026-11-14T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "story-color",
+          "blocks": [
+            {
+              "id": 1,
+              "text": [
+                {
+                  "text": "At nine the lab was loud. At two it was quiet. At four somebody laughed for ten minutes about a missing bracket."
+                }
+              ],
+              "type": "text"
+            },
+            { "id": 2, "type": "image", "caption": "", "mediaId": 1 }
+          ],
+          "cover": {
+            "alt": "Three desks with laptops in front of a large window",
+            "path": "made-up/lab.webp",
+            "width": 1200,
+            "bucket": "site",
+            "height": 675
+          }
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/posts?select=id,slug,title,summary,theme,level,reading_minutes,author_name,by_community,published_at,words_changed_at,cover_key,cover:media(bucket,path,alt,width,height),blocks&kind=eq.article&slug=eq.article-in-review",
+      "body": "",
+      "answer": []
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/posts?select=id,slug,title,summary,theme,level,reading_minutes,author_name,by_community,published_at,words_changed_at,cover_key,cover:media(bucket,path,alt,width,height),blocks&kind=eq.article&slug=eq.better-prompts",
+      "body": "",
+      "answer": [
+        {
+          "id": 14,
+          "slug": "better-prompts",
+          "title": "Prompts that give you better answers",
+          "summary": "Say who it is for, then show one example.",
+          "theme": "how-to",
+          "level": "all",
+          "reading_minutes": 6,
+          "author_name": "Mira Chautari",
+          "by_community": false,
+          "published_at": "2026-12-18T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "prompt-engineering-color",
+          "blocks": [
+            { "id": 1, "text": "Say who it is for", "type": "heading" },
+            {
+              "id": 2,
+              "text": [
+                {
+                  "text": "\"Explain recursion\" gives you a textbook. \"Explain recursion to a first-year student who knows loops\" gives you help."
+                }
+              ],
+              "type": "text"
+            },
+            {
+              "id": 3,
+              "text": "It can sound sure and still be wrong. Run the code before you trust it.",
+              "tone": "warning",
+              "type": "note",
+              "title": "Check the answer"
+            }
+          ],
+          "cover": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/posts?select=id,slug,title,summary,theme,level,reading_minutes,author_name,by_community,published_at,words_changed_at,cover_key,cover:media(bucket,path,alt,width,height),blocks&kind=eq.article&slug=eq.draft-article",
+      "body": "",
+      "answer": []
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/posts?select=id,slug,title,summary,theme,level,reading_minutes,author_name,by_community,published_at,words_changed_at,cover_key,cover:media(bucket,path,alt,width,height),blocks&kind=eq.article&slug=eq.first-internship",
+      "body": "",
+      "answer": [
+        {
+          "id": 16,
+          "slug": "first-internship",
+          "title": "From classroom to first internship",
+          "summary": "What helped, and what did not.",
+          "theme": "interview",
+          "level": "all",
+          "reading_minutes": 7,
+          "author_name": "Mira Chautari",
+          "by_community": false,
+          "published_at": "2026-12-05T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "interview-black",
+          "blocks": [
+            {
+              "id": 1,
+              "type": "question",
+              "answer": "A link to one finished project and four sentences about it.",
+              "question": "What did you send them?"
+            },
+            {
+              "id": 2,
+              "type": "question",
+              "answer": "A list of twelve languages I had used once.",
+              "question": "What did not help?"
+            },
+            {
+              "id": 3,
+              "type": "question",
+              "answer": "Finish something small. Then finish another one.",
+              "question": "What would you tell a first-year student?"
+            }
+          ],
+          "cover": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/posts?select=id,slug,title,summary,theme,level,reading_minutes,author_name,by_community,published_at,words_changed_at,cover_key,cover:media(bucket,path,alt,width,height),blocks&kind=eq.article&slug=eq.how-we-plan-a-workshop",
+      "body": "",
+      "answer": [
+        {
+          "id": 20,
+          "slug": "how-we-plan-a-workshop",
+          "title": "How we plan a workshop",
+          "summary": "Four weeks, one page and a lot of tea.",
+          "theme": "how-to",
+          "level": "all",
+          "reading_minutes": 5,
+          "author_name": "Mira Chautari",
+          "by_community": false,
+          "published_at": "2026-10-02T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "how-to-black",
+          "blocks": [
+            {
+              "id": 1,
+              "type": "list",
+              "items": [
+                [{ "text": "Write down what people can do afterwards" }],
+                [{ "text": "Try it with one beginner" }],
+                [{ "text": "Cut a third of it" }]
+              ],
+              "ordered": true
+            },
+            {
+              "id": 2,
+              "text": [{ "text": "The last step hurts and is the most useful one." }],
+              "type": "text"
+            }
+          ],
+          "cover": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/posts?select=id,slug,title,summary,theme,level,reading_minutes,author_name,by_community,published_at,words_changed_at,cover_key,cover:media(bucket,path,alt,width,height),blocks&kind=eq.article&slug=eq.no-such-thing",
+      "body": "",
+      "answer": []
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/posts?select=id,slug,title,summary,theme,level,reading_minutes,author_name,by_community,published_at,words_changed_at,cover_key,cover:media(bucket,path,alt,width,height),blocks&kind=eq.article&slug=eq.python-or-javascript",
+      "body": "",
+      "answer": [
+        {
+          "id": 17,
+          "slug": "python-or-javascript",
+          "title": "Python or JavaScript first?",
+          "summary": "Pick the one you can show a friend.",
+          "theme": "opinion",
+          "level": "all",
+          "reading_minutes": 4,
+          "author_name": "Sujal Bijuli",
+          "by_community": false,
+          "published_at": "2026-11-28T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "javascript-color",
+          "blocks": [
+            {
+              "id": 1,
+              "text": [
+                {
+                  "text": "Both are fine. The one you keep using is better than the one that wins the argument."
+                }
+              ],
+              "type": "text"
+            },
+            {
+              "id": 2,
+              "type": "list",
+              "items": [
+                [{ "text": "Python, if you like data and small tools" }],
+                [{ "text": "JavaScript, if you want to send someone a link" }]
+              ],
+              "ordered": false
+            }
+          ],
+          "cover": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/posts?select=id,slug,title,summary,theme,level,reading_minutes,author_name,by_community,published_at,words_changed_at,cover_key,cover:media(bucket,path,alt,width,height),blocks&kind=eq.article&slug=eq.what-we-learned-running-a-ctf",
+      "body": "",
+      "answer": [
+        {
+          "id": 12,
+          "slug": "what-we-learned-running-a-ctf",
+          "title": "What we learned running a CTF",
+          "summary": "Three mistakes and how we fixed them.",
+          "theme": "story",
+          "level": "all",
+          "reading_minutes": 5,
+          "author_name": "Mira Chautari",
+          "by_community": false,
+          "published_at": "2026-12-28T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "ctf-color",
+          "blocks": [
+            {
+              "id": 1,
+              "text": [
+                { "text": "A Capture the Flag looks simple from outside: " },
+                { "bold": true, "text": "some puzzles, a scoreboard" },
+                { "text": " and " },
+                { "text": "a few hours", "italic": true },
+                { "text": ". New to it? Start with " },
+                { "link": "/guides/your-first-ctf", "text": "our guide" },
+                { "text": "." }
+              ],
+              "type": "text"
+            },
+            { "id": 2, "text": "Start with easy puzzles", "type": "heading" },
+            {
+              "id": 3,
+              "text": [
+                {
+                  "text": "If nobody solves anything in the first twenty minutes, people leave. Put three small ones at the top of the board."
+                }
+              ],
+              "type": "text"
+            },
+            {
+              "id": 4,
+              "name": "Rohan Naksa",
+              "text": "The first flag is the one people remember.",
+              "type": "quote",
+              "about": "Organizer"
+            },
+            {
+              "id": 5,
+              "type": "image",
+              "caption": "The lab an hour before the start",
+              "mediaId": 1
+            },
+            { "id": 6, "text": "Test every flag twice", "type": "heading" },
+            {
+              "id": 7,
+              "text": [
+                {
+                  "text": "Ask someone who did not write the puzzle to solve it from start to end. Then run "
+                },
+                { "code": true, "text": "grep" },
+                { "text": " over your files. The " },
+                { "link": "https://www.gnu.org/software/grep/manual/", "text": "manual" },
+                { "text": " is short." }
+              ],
+              "type": "text"
+            },
+            {
+              "id": 8,
+              "code": "grep -c \"KEC{\" flags.txt",
+              "type": "code",
+              "title": "Check a flag"
+            },
+            { "id": 9, "text": "Freeze the board at the end", "type": "heading" },
+            {
+              "id": 10,
+              "type": "list",
+              "items": [
+                [{ "text": "Hide the last thirty minutes" }],
+                [{ "text": "Let the teams guess" }],
+                [{ "text": "Show the final result on stage" }]
+              ],
+              "ordered": true
+            },
+            {
+              "id": 11,
+              "type": "list",
+              "items": [[{ "text": "Bring a second cable" }], [{ "text": "Bring a third cable" }]],
+              "ordered": false
+            },
+            {
+              "id": 12,
+              "text": "Four people, three weekends.",
+              "tone": "info",
+              "type": "note",
+              "title": "How long it took"
+            },
+            {
+              "id": 13,
+              "text": "Hints that cost points instead of being free.",
+              "tone": "success",
+              "type": "note",
+              "title": "What worked"
+            },
+            {
+              "id": 14,
+              "text": "One room was too loud for thinking.",
+              "tone": "warning",
+              "type": "note",
+              "title": "What we would change"
+            },
+            {
+              "id": 15,
+              "text": "We once put a flag into the page title.",
+              "tone": "danger",
+              "type": "note",
+              "title": "Never do this"
+            },
+            {
+              "id": 16,
+              "type": "question",
+              "answer": "Yes. You need patience, not experience.",
+              "question": "Can I help next time?"
+            },
+            {
+              "id": 17,
+              "text": [
+                { "text": "Write to " },
+                { "link": "mailto:hello@example.test", "text": "hello@example.test" },
+                { "text": " and tell us which puzzle you would like to make." }
+              ],
+              "type": "text"
+            }
+          ],
+          "cover": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/posts?select=id,slug,title,summary,theme,level,reading_minutes,author_name,by_community,published_at,words_changed_at,cover_key,cover:media(bucket,path,alt,width,height),blocks&kind=eq.article&slug=eq.why-our-site-has-a-mascot",
+      "body": "",
+      "answer": [
+        {
+          "id": 15,
+          "slug": "why-our-site-has-a-mascot",
+          "title": "Why our site has a mascot",
+          "summary": "A face is easier to remember than a logo.",
+          "theme": "opinion",
+          "level": "all",
+          "reading_minutes": 3,
+          "author_name": "Sujal Bijuli",
+          "by_community": false,
+          "published_at": "2026-12-12T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "opinion-color",
+          "blocks": [
+            {
+              "id": 1,
+              "text": [
+                {
+                  "text": "We tried icons first. Nobody could name one of them a day later. Everybody could name the yak."
+                }
+              ],
+              "type": "text"
+            },
+            {
+              "id": 2,
+              "name": "Ojaswi Gurans",
+              "text": "It looks at you, so you look back.",
+              "type": "quote",
+              "about": "Designer"
+            }
+          ],
+          "cover": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/posts?select=id,slug,title,summary,theme,level,reading_minutes,author_name,by_community,published_at,words_changed_at,cover_key,cover:media(bucket,path,alt,width,height),blocks&kind=eq.article&slug=eq.winter-hackathon-is-open",
+      "body": "",
+      "answer": [
+        {
+          "id": 18,
+          "slug": "winter-hackathon-is-open",
+          "title": "The winter hackathon is open",
+          "summary": "Rules, teams and how to register.",
+          "theme": "news",
+          "level": "all",
+          "reading_minutes": 2,
+          "author_name": "Mira Chautari",
+          "by_community": false,
+          "published_at": "2026-12-27T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "news-color",
+          "blocks": [
+            {
+              "id": 1,
+              "text": [
+                { "text": "Teams of up to four can sign up now on " },
+                { "link": "/events/winter-hackathon", "text": "the event page" },
+                { "text": ". The form closes five days before the start." }
+              ],
+              "type": "text"
+            }
+          ],
+          "cover": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/posts?select=id,slug,title,summary,theme,level,reading_minutes,author_name,by_community,published_at,words_changed_at,cover_key,cover:media(bucket,path,alt,width,height),blocks&kind=eq.article&slug=eq.your-first-api",
+      "body": "",
+      "answer": [
+        {
+          "id": 13,
+          "slug": "your-first-api",
+          "title": "Your first API in an afternoon",
+          "summary": "A small server that returns something useful.",
+          "theme": "how-to",
+          "level": "all",
+          "reading_minutes": 9,
+          "author_name": "Sujal Bijuli",
+          "by_community": false,
+          "published_at": "2026-12-23T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "backend-color",
+          "blocks": [
+            {
+              "id": 1,
+              "text": [
+                {
+                  "text": "An API is a page for programs. It answers with data instead of a design."
+                }
+              ],
+              "type": "text"
+            },
+            {
+              "id": 2,
+              "code": "import { createServer } from 'node:http'\n\ncreateServer((request, response) => {\n  response.setHeader('Content-Type', 'application/json')\n  response.end(JSON.stringify({ tea: 'ready' }))\n}).listen(3000)",
+              "type": "code",
+              "title": "server.mjs"
+            },
+            {
+              "id": 3,
+              "text": [
+                {
+                  "text": "Start it, open the address in your browser and you have made something other programs can use."
+                }
+              ],
+              "type": "text"
+            }
+          ],
+          "cover": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/posts?select=id,slug,title,summary,theme,level,reading_minutes,author_name,by_community,published_at,words_changed_at,cover_key,cover:media(bucket,path,alt,width,height),blocks&kind=eq.guide&slug=eq.ask-a-good-question",
+      "body": "",
+      "answer": [
+        {
+          "id": 9,
+          "slug": "ask-a-good-question",
+          "title": "Ask a good question",
+          "summary": "Get help faster on Discord.",
+          "theme": "events",
+          "level": "all",
+          "reading_minutes": 3,
+          "author_name": "Mira Chautari",
+          "by_community": false,
+          "published_at": "2026-09-22T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "study-group-color",
+          "blocks": [
+            {
+              "id": 1,
+              "type": "list",
+              "items": [
+                [{ "text": "Say what you want to reach" }],
+                [{ "text": "Show the exact error as text" }],
+                [{ "text": "Say what you tried already" }]
+              ],
+              "ordered": true
+            },
+            {
+              "id": 2,
+              "text": "Someone else has the same one and is too shy to ask.",
+              "tone": "success",
+              "type": "note",
+              "title": "No question is too small"
+            }
+          ],
+          "cover": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/posts?select=id,slug,title,summary,theme,level,reading_minutes,author_name,by_community,published_at,words_changed_at,cover_key,cover:media(bucket,path,alt,width,height),blocks&kind=eq.guide&slug=eq.colors-people-can-read",
+      "body": "",
+      "answer": [
+        {
+          "id": 7,
+          "slug": "colors-people-can-read",
+          "title": "Colors people can read",
+          "summary": "Check your contrast in two minutes.",
+          "theme": "design",
+          "level": "all",
+          "reading_minutes": 5,
+          "author_name": "Mira Chautari",
+          "by_community": false,
+          "published_at": "2026-10-29T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "ui-and-ux-black",
+          "blocks": [
+            {
+              "id": 1,
+              "text": [
+                {
+                  "text": "Light grey on white looks calm on your screen and disappears in the sun."
+                }
+              ],
+              "type": "text"
+            },
+            {
+              "id": 2,
+              "type": "list",
+              "items": [
+                [{ "text": "Small text needs a contrast of 4.5 to 1" }],
+                [{ "text": "Large text needs 3 to 1" }],
+                [{ "text": "Never use color as the only sign" }]
+              ],
+              "ordered": false
+            }
+          ],
+          "cover": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/posts?select=id,slug,title,summary,theme,level,reading_minutes,author_name,by_community,published_at,words_changed_at,cover_key,cover:media(bucket,path,alt,width,height),blocks&kind=eq.guide&slug=eq.draft-guide",
+      "body": "",
+      "answer": []
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/posts?select=id,slug,title,summary,theme,level,reading_minutes,author_name,by_community,published_at,words_changed_at,cover_key,cover:media(bucket,path,alt,width,height),blocks&kind=eq.guide&slug=eq.git-in-ten-minutes",
+      "body": "",
+      "answer": [
+        {
+          "id": 3,
+          "slug": "git-in-ten-minutes",
+          "title": "Git in ten minutes",
+          "summary": "Save your work and share it with a team.",
+          "theme": "code",
+          "level": "beginner",
+          "reading_minutes": 10,
+          "author_name": "Mira Chautari",
+          "by_community": false,
+          "published_at": "2026-12-10T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "git-and-github-color",
+          "blocks": [
+            { "id": 1, "text": "Save a first version", "type": "heading" },
+            {
+              "id": 2,
+              "code": "git init\ngit add .\ngit commit -m \"Start\"",
+              "type": "code",
+              "title": "Terminal"
+            },
+            { "id": 3, "text": "Work on your own branch", "type": "heading" },
+            {
+              "id": 4,
+              "text": [
+                { "text": "A branch is a safe copy. Your team does not see it until you share it." }
+              ],
+              "type": "text"
+            },
+            {
+              "id": 5,
+              "code": "git switch -c my-idea\ngit push -u origin my-idea",
+              "type": "code",
+              "title": "Terminal"
+            },
+            {
+              "id": 6,
+              "type": "question",
+              "answer": "Breathe. Run git status, read it slowly, then ask in the help channel. Saved work is almost never lost.",
+              "question": "I broke everything. What now?"
+            }
+          ],
+          "cover": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/posts?select=id,slug,title,summary,theme,level,reading_minutes,author_name,by_community,published_at,words_changed_at,cover_key,cover:media(bucket,path,alt,width,height),blocks&kind=eq.guide&slug=eq.guide-for-later",
+      "body": "",
+      "answer": []
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/posts?select=id,slug,title,summary,theme,level,reading_minutes,author_name,by_community,published_at,words_changed_at,cover_key,cover:media(bucket,path,alt,width,height),blocks&kind=eq.guide&slug=eq.no-such-thing",
+      "body": "",
+      "answer": []
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/posts?select=id,slug,title,summary,theme,level,reading_minutes,author_name,by_community,published_at,words_changed_at,cover_key,cover:media(bucket,path,alt,width,height),blocks&kind=eq.guide&slug=eq.our-talk-show",
+      "body": "",
+      "answer": []
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/posts?select=id,slug,title,summary,theme,level,reading_minutes,author_name,by_community,published_at,words_changed_at,cover_key,cover:media(bucket,path,alt,width,height),blocks&kind=eq.guide&slug=eq.prepare-for-a-hackathon",
+      "body": "",
+      "answer": [
+        {
+          "id": 2,
+          "slug": "prepare-for-a-hackathon",
+          "title": "Prepare for a hackathon",
+          "summary": "What to bring and how to plan one night.",
+          "theme": "events",
+          "level": "all",
+          "reading_minutes": 6,
+          "author_name": "Sujal Bijuli",
+          "by_community": false,
+          "published_at": "2026-12-17T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "hackathon-black",
+          "blocks": [
+            { "id": 1, "text": "Pack the evening before", "type": "heading" },
+            {
+              "id": 2,
+              "type": "list",
+              "items": [
+                [{ "text": "Laptop, charger and one extension cable" }],
+                [{ "text": "A bottle of water" }],
+                [{ "text": "Something warm for the night" }]
+              ],
+              "ordered": false
+            },
+            { "id": 3, "text": "Plan the time backwards", "type": "heading" },
+            {
+              "id": 4,
+              "text": [
+                {
+                  "text": "Decide when you stop building. Two hours before the end is a good moment. The rest is for the demo."
+                }
+              ],
+              "type": "text"
+            },
+            {
+              "id": 5,
+              "text": "Two hours of sleep save four hours of looking for a missing comma.",
+              "tone": "info",
+              "type": "note",
+              "title": "Sleep a little"
+            }
+          ],
+          "cover": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/posts?select=id,slug,title,summary,theme,level,reading_minutes,author_name,by_community,published_at,words_changed_at,cover_key,cover:media(bucket,path,alt,width,height),blocks&kind=eq.guide&slug=eq.put-a-site-online",
+      "body": "",
+      "answer": [
+        {
+          "id": 6,
+          "slug": "put-a-site-online",
+          "title": "Put a site online",
+          "summary": "From your laptop to a public link.",
+          "theme": "code",
+          "level": "intermediate",
+          "reading_minutes": 12,
+          "author_name": "Sujal Bijuli",
+          "by_community": false,
+          "published_at": "2026-11-12T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "cloud-color",
+          "blocks": [
+            { "id": 1, "text": "Check it on your laptop", "type": "heading" },
+            {
+              "id": 2,
+              "text": [
+                {
+                  "text": "Open the page in a private window. If a picture is missing there, it will be missing online too."
+                }
+              ],
+              "type": "text"
+            },
+            { "id": 3, "text": "Choose a free host", "type": "heading" },
+            {
+              "id": 4,
+              "text": [
+                { "text": "Any host that reads a Git repository is fine. You push, it publishes." }
+              ],
+              "type": "text"
+            },
+            {
+              "id": 5,
+              "text": "A public repository is public. Keep keys in the settings of the host.",
+              "tone": "danger",
+              "type": "note",
+              "title": "No passwords in the code"
+            }
+          ],
+          "cover": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/posts?select=id,slug,title,summary,theme,level,reading_minutes,author_name,by_community,published_at,words_changed_at,cover_key,cover:media(bucket,path,alt,width,height),blocks&kind=eq.guide&slug=eq.rules-for-the-games-day",
+      "body": "",
+      "answer": [
+        {
+          "id": 4,
+          "slug": "rules-for-the-games-day",
+          "title": "Rules for the games day",
+          "summary": "Match times, teams and fair play.",
+          "theme": "events",
+          "level": "all",
+          "reading_minutes": 4,
+          "author_name": "Sujal Bijuli",
+          "by_community": false,
+          "published_at": "2026-12-03T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "board-games-color",
+          "blocks": [
+            {
+              "id": 1,
+              "type": "list",
+              "items": [
+                [{ "text": "Be there ten minutes before your match" }],
+                [{ "text": "One match is best of three" }],
+                [{ "text": "The referee has the last word" }]
+              ],
+              "ordered": true
+            },
+            {
+              "id": 2,
+              "text": "Cheer as loud as you like. Insults end your day.",
+              "tone": "danger",
+              "type": "note",
+              "title": "No shouting at players"
+            }
+          ],
+          "cover": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/posts?select=id,slug,title,summary,theme,level,reading_minutes,author_name,by_community,published_at,words_changed_at,cover_key,cover:media(bucket,path,alt,width,height),blocks&kind=eq.guide&slug=eq.set-up-python",
+      "body": "",
+      "answer": [
+        {
+          "id": 8,
+          "slug": "set-up-python",
+          "title": "Set up Python",
+          "summary": "One version, one folder, no surprises.",
+          "theme": "code",
+          "level": "beginner",
+          "reading_minutes": 9,
+          "author_name": "Sujal Bijuli",
+          "by_community": false,
+          "published_at": "2026-10-12T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "python-black",
+          "blocks": [
+            { "id": 1, "text": "Make a folder for the project", "type": "heading" },
+            {
+              "id": 2,
+              "code": "mkdir quiz && cd quiz\npython3 -m venv .venv\nsource .venv/bin/activate",
+              "type": "code",
+              "title": "Terminal"
+            },
+            {
+              "id": 3,
+              "text": [{ "text": "Now everything you install stays in this folder." }],
+              "type": "text"
+            }
+          ],
+          "cover": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/posts?select=id,slug,title,summary,theme,level,reading_minutes,author_name,by_community,published_at,words_changed_at,cover_key,cover:media(bucket,path,alt,width,height),blocks&kind=eq.guide&slug=eq.show-your-project",
+      "body": "",
+      "answer": [
+        {
+          "id": 5,
+          "slug": "show-your-project",
+          "title": "Show your project",
+          "summary": "Explain what you built in five minutes.",
+          "theme": "design",
+          "level": "all",
+          "reading_minutes": 7,
+          "author_name": "Mira Chautari",
+          "by_community": false,
+          "published_at": "2026-11-26T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "project-demo-color",
+          "blocks": [
+            { "id": 1, "text": "One sentence first", "type": "heading" },
+            {
+              "id": 2,
+              "text": [
+                {
+                  "text": "Say who it is for and what gets easier. If that takes three sentences, practice again."
+                }
+              ],
+              "type": "text"
+            },
+            { "id": 3, "text": "Show it working", "type": "heading" },
+            {
+              "id": 4,
+              "text": [
+                {
+                  "text": "People remember what they saw. Open the real thing, not a picture of it."
+                }
+              ],
+              "type": "text"
+            },
+            {
+              "id": 5,
+              "name": "Tara Kagaj",
+              "text": "If the demo breaks, smile and say what should have happened.",
+              "type": "quote",
+              "about": "Lead Designer"
+            }
+          ],
+          "cover": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/posts?select=id,slug,title,summary,theme,level,reading_minutes,author_name,by_community,published_at,words_changed_at,cover_key,cover:media(bucket,path,alt,width,height),blocks&kind=eq.guide&slug=eq.your-first-ctf",
+      "body": "",
+      "answer": [
+        {
+          "id": 1,
+          "slug": "your-first-ctf",
+          "title": "Your first CTF",
+          "summary": "Find a flag, then submit it.",
+          "theme": "events",
+          "level": "beginner",
+          "reading_minutes": 8,
+          "author_name": "Mira Chautari",
+          "by_community": false,
+          "published_at": "2026-12-25T03:15:00+00:00",
+          "words_changed_at": "2026-12-30T18:34:13.031307+00:00",
+          "cover_key": "ctf-color",
+          "blocks": [
+            {
+              "id": 1,
+              "text": [{ "text": "You need a laptop and a terminal. That is all." }],
+              "type": "text"
+            },
+            { "id": 2, "text": "Know what a flag looks like", "type": "heading" },
+            {
+              "id": 3,
+              "text": [
+                {
+                  "text": "A flag is a short piece of text hidden in the challenge. Ours always looks like this, so you know it when you see it."
+                }
+              ],
+              "type": "text"
+            },
+            { "id": 4, "code": "KEC{some_words_here}", "type": "code", "title": "Flag format" },
+            { "id": 5, "text": "Read the challenge twice", "type": "heading" },
+            {
+              "id": 6,
+              "text": [
+                {
+                  "text": "The title and the description usually hint at the method. Write down every word that looks odd before you open a tool."
+                }
+              ],
+              "type": "text"
+            },
+            { "id": 7, "text": "Decode it", "type": "heading" },
+            {
+              "id": 8,
+              "text": [
+                {
+                  "text": "Text that only uses letters and numbers is often Base64. Decode it in your terminal."
+                }
+              ],
+              "type": "text"
+            },
+            {
+              "id": 9,
+              "code": "echo S0VDe2ZpcnN0X2ZsYWd9 | base64 -d",
+              "type": "code",
+              "title": "Terminal"
+            },
+            { "id": 10, "text": "Submit the flag", "type": "heading" },
+            {
+              "id": 11,
+              "text": [
+                {
+                  "text": "Copy the whole flag with its brackets and paste it into the challenge page. Your points show on the board right away."
+                }
+              ],
+              "type": "text"
+            },
+            {
+              "id": 12,
+              "text": "Never attack the scoreboard or other teams. Only the challenges are targets.",
+              "tone": "warning",
+              "type": "note",
+              "title": "Play fair"
+            }
+          ],
+          "cover": null
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/redirects?select=from_path,to_path&order=from_path.asc&limit=1000",
+      "body": "",
+      "answer": [
+        { "from_path": "/members", "to_path": "/team" },
+        { "from_path": "/notices", "to_path": "/events" }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/site_settings?select=discord_url,instagram_url,facebook_url,github_url,linkedin_url,youtube_url",
+      "body": "",
+      "answer": {
+        "discord_url": "https://discord.gg/made-up-example",
+        "instagram_url": "https://www.instagram.com/kecitclub/",
+        "facebook_url": "https://www.facebook.com/kecitclub/",
+        "github_url": null,
+        "linkedin_url": null,
+        "youtube_url": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/rest/v1/site_settings?select=discord_url,joining_open,joining_opens_at,joining_closed_text,registration_on,flags_on,certificates_on,forms_on,place,social_name,answer_time",
+      "body": "",
+      "answer": {
+        "discord_url": "https://discord.gg/made-up-example",
+        "joining_open": false,
+        "joining_opens_at": null,
+        "joining_closed_text": "",
+        "registration_on": true,
+        "flags_on": true,
+        "certificates_on": true,
+        "forms_on": true,
+        "place": "Kalimati, Kathmandu",
+        "social_name": "@kecitclub",
+        "answer_time": "Within two college days"
+      }
+    },
+    { "method": "POST", "path": "/rest/v1/rpc/current_festival", "body": "{}", "answer": 18 },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/live_board",
+      "body": "{\"p_arena\":\"ctf\"}",
+      "answer": {
+        "at": "2026-12-31T10:26:50.278748+00:00",
+        "event": 20,
+        "lines": [
+          {
+            "team": "Null Pointers",
+            "steps": [
+              { "at": "2026-12-30T16:06:00+00:00", "total": 100 },
+              { "at": "2026-12-30T16:14:00+00:00", "total": 200 },
+              { "at": "2026-12-30T16:37:00+00:00", "total": 400 },
+              { "at": "2026-12-30T16:52:00+00:00", "total": 500 },
+              { "at": "2026-12-30T17:28:00+00:00", "total": 700 }
+            ]
+          },
+          {
+            "team": "Root Access",
+            "steps": [
+              { "at": "2026-12-30T16:04:00+00:00", "total": 100 },
+              { "at": "2026-12-30T16:11:00+00:00", "total": 200 },
+              { "at": "2026-12-30T16:41:00+00:00", "total": 400 },
+              { "at": "2026-12-30T17:13:00+00:00", "total": 600 }
+            ]
+          },
+          {
+            "team": "Byte Me",
+            "steps": [
+              { "at": "2026-12-30T16:09:00+00:00", "total": 100 },
+              { "at": "2026-12-30T16:22:00+00:00", "total": 200 },
+              { "at": "2026-12-30T17:04:00+00:00", "total": 400 }
+            ]
+          }
+        ],
+        "teams": [
+          {
+            "id": 16,
+            "name": "Null Pointers",
+            "place": 1,
+            "people": 4,
+            "points": 700,
+            "solved": [3, 4, 6, 7, 8]
+          },
+          {
+            "id": 15,
+            "name": "Root Access",
+            "place": 2,
+            "people": 3,
+            "points": 600,
+            "solved": [3, 4, 9, 10]
+          },
+          {
+            "id": 14,
+            "name": "Byte Me",
+            "place": 3,
+            "people": 4,
+            "points": 400,
+            "solved": [3, 6, 7]
+          },
+          {
+            "id": 13,
+            "name": "Packet Pals",
+            "place": 4,
+            "people": 2,
+            "points": 200,
+            "solved": [8, 10]
+          },
+          {
+            "id": 12,
+            "name": "Momo and Merge",
+            "place": 5,
+            "people": 4,
+            "points": 200,
+            "solved": [3, 10]
+          },
+          {
+            "id": 11,
+            "name": "Late Commits",
+            "place": 6,
+            "people": 1,
+            "points": 100,
+            "solved": [6]
+          },
+          { "id": 10, "name": "Ping of Tea", "place": 7, "people": 3, "points": 0, "solved": [] }
+        ],
+        "latest": [
+          {
+            "at": "2026-12-30T17:35:00+00:00",
+            "id": 17,
+            "team": "Momo and Merge",
+            "points": 100,
+            "challenge": "Look behind the page"
+          },
+          {
+            "at": "2026-12-30T17:28:00+00:00",
+            "id": 16,
+            "team": "Null Pointers",
+            "points": 200,
+            "challenge": "Same key twice"
+          },
+          {
+            "at": "2026-12-30T17:21:00+00:00",
+            "id": 15,
+            "team": "Late Commits",
+            "points": 100,
+            "challenge": "Old letters"
+          },
+          {
+            "at": "2026-12-30T17:13:00+00:00",
+            "id": 14,
+            "team": "Root Access",
+            "points": 200,
+            "challenge": "Who is the admin?"
+          },
+          {
+            "at": "2026-12-30T17:04:00+00:00",
+            "id": 13,
+            "team": "Byte Me",
+            "points": 200,
+            "challenge": "Same key twice"
+          },
+          {
+            "at": "2026-12-30T16:52:00+00:00",
+            "id": 12,
+            "team": "Null Pointers",
+            "points": 100,
+            "challenge": "The lost photo"
+          }
+        ],
+        "challenges": [
+          {
+            "id": 6,
+            "slug": "old-letters",
+            "title": "Old letters",
+            "points": 100,
+            "solvers": 3,
+            "category": "crypto"
+          },
+          {
+            "id": 7,
+            "slug": "same-key-twice",
+            "title": "Same key twice",
+            "points": 200,
+            "solvers": 2,
+            "category": "crypto"
+          },
+          {
+            "id": 8,
+            "slug": "lost-photo",
+            "title": "The lost photo",
+            "points": 100,
+            "solvers": 2,
+            "category": "forensics"
+          },
+          {
+            "id": 9,
+            "slug": "late-night-visitor",
+            "title": "Late night visitor",
+            "points": 200,
+            "solvers": 1,
+            "category": "forensics"
+          },
+          {
+            "id": 10,
+            "slug": "read-the-rules",
+            "title": "Read the rules",
+            "points": 100,
+            "solvers": 3,
+            "category": "misc"
+          },
+          {
+            "id": 11,
+            "slug": "not-open-yet",
+            "title": "Not open yet",
+            "points": 200,
+            "solvers": 0,
+            "category": "misc"
+          },
+          {
+            "id": 3,
+            "slug": "look-behind-the-page",
+            "title": "Look behind the page",
+            "points": 100,
+            "solvers": 4,
+            "category": "web"
+          },
+          {
+            "id": 4,
+            "slug": "who-is-admin",
+            "title": "Who is the admin?",
+            "points": 200,
+            "solvers": 2,
+            "category": "web"
+          },
+          {
+            "id": 5,
+            "slug": "two-doors",
+            "title": "Two doors",
+            "points": 300,
+            "solvers": 0,
+            "category": "web"
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/live_board",
+      "body": "{\"p_arena\":\"games\"}",
+      "answer": {
+        "at": "2026-12-31T10:26:50.739691+00:00",
+        "event": 21,
+        "teams": [
+          {
+            "id": 20,
+            "name": "Quiet Knights",
+            "games": { "Chess": 3 },
+            "place": 1,
+            "people": 1,
+            "points": 3
+          },
+          {
+            "id": 18,
+            "name": "Check Mates",
+            "games": { "Chess": 0 },
+            "place": 2,
+            "people": 1,
+            "points": 0
+          },
+          {
+            "id": 22,
+            "name": "Lag Lords",
+            "games": { "Valorant": 0 },
+            "place": 2,
+            "people": 5,
+            "points": 0
+          },
+          {
+            "id": 19,
+            "name": "Pawn Stars",
+            "games": { "Chess": 0 },
+            "place": 2,
+            "people": 1,
+            "points": 0
+          },
+          {
+            "id": 17,
+            "name": "Rook and Roll",
+            "games": { "Chess": 0 },
+            "place": 2,
+            "people": 1,
+            "points": 0
+          },
+          {
+            "id": 21,
+            "name": "Spike Rush",
+            "games": { "Valorant": 0 },
+            "place": 2,
+            "people": 5,
+            "points": 0
+          }
+        ],
+        "matches": [
+          {
+            "at": "2026-12-30T14:00:00+00:00",
+            "id": 1,
+            "game": "Chess",
+            "slot": 1,
+            "round": 1,
+            "state": "done",
+            "team1": "Quiet Knights",
+            "team2": "Pawn Stars",
+            "number": 1,
+            "score1": 2,
+            "score2": 1
+          },
+          {
+            "at": "2026-12-30T17:00:00+00:00",
+            "id": 2,
+            "game": "Chess",
+            "slot": 2,
+            "round": 1,
+            "state": "live",
+            "team1": "Check Mates",
+            "team2": "Rook and Roll",
+            "number": 2,
+            "score1": 1,
+            "score2": 1
+          },
+          {
+            "at": "2026-12-31T20:00:00+00:00",
+            "id": 3,
+            "game": "Chess",
+            "slot": 1,
+            "round": 2,
+            "state": "next",
+            "team1": "Quiet Knights",
+            "team2": null,
+            "number": 3,
+            "score1": null,
+            "score2": null
+          },
+          {
+            "at": "2026-12-31T19:00:00+00:00",
+            "id": 4,
+            "game": "Valorant",
+            "slot": 1,
+            "round": 1,
+            "state": "next",
+            "team1": "Lag Lords",
+            "team2": "Spike Rush",
+            "number": 1,
+            "score1": null,
+            "score2": null
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/live_board",
+      "body": "{\"p_arena\":\"hackathon\"}",
+      "answer": {
+        "at": "2026-12-31T10:26:49.958892+00:00",
+        "event": 19,
+        "teams": [
+          { "id": 9, "name": "Yeti Labs", "place": 1, "people": 4, "points": 88 },
+          { "id": 8, "name": "Red Panda", "place": 2, "people": 3, "points": 85 },
+          { "id": 7, "name": "Tea Break", "place": 3, "people": 4, "points": 80 },
+          { "id": 6, "name": "Tiny Robots", "place": 4, "people": 2, "points": 71 },
+          { "id": 5, "name": "Last Minute", "place": 5, "people": 4, "points": 42 },
+          { "id": 4, "name": "Hello Hill", "place": 6, "people": 3, "points": 20 }
+        ],
+        "active": [
+          {
+            "id": 9,
+            "name": "Yeti Labs",
+            "hours": [1, 1, 1, 0, 0, 0, 0, 0, 0, 0],
+            "pushes": 21,
+            "commits": 21
+          },
+          {
+            "id": 7,
+            "name": "Tea Break",
+            "hours": [1, 1, 2, 1, 0, 0, 0, 0, 0, 0],
+            "pushes": 20,
+            "commits": 20
+          },
+          {
+            "id": 5,
+            "name": "Last Minute",
+            "hours": [1, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+            "pushes": 19,
+            "commits": 19
+          },
+          {
+            "id": 8,
+            "name": "Red Panda",
+            "hours": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "pushes": 14,
+            "commits": 14
+          }
+        ],
+        "latest": [
+          {
+            "at": "2026-12-30T08:47:30+00:00",
+            "id": 52,
+            "team": "Tea Break",
+            "files": 5,
+            "message": "Add the first page"
+          },
+          {
+            "at": "2026-12-30T07:57:30+00:00",
+            "id": 51,
+            "team": "Tea Break",
+            "files": 9,
+            "message": "Write the readme"
+          },
+          {
+            "at": "2026-12-30T07:07:30+00:00",
+            "id": 50,
+            "team": "Tea Break",
+            "files": 4,
+            "message": "Fix the button on phones"
+          },
+          {
+            "at": "2026-12-30T07:05:00+00:00",
+            "id": 87,
+            "team": "Yeti Labs",
+            "files": 3,
+            "message": "Remove what we do not need"
+          },
+          {
+            "at": "2026-12-30T06:22:30+00:00",
+            "id": 86,
+            "team": "Yeti Labs",
+            "files": 7,
+            "message": "Save the form"
+          },
+          {
+            "at": "2026-12-30T06:17:30+00:00",
+            "id": 49,
+            "team": "Tea Break",
+            "files": 8,
+            "message": "Remove what we do not need"
+          }
+        ],
+        "commits": 87,
+        "scoring": "points"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/site_search",
+      "body": "{\"p_text\":\"chautari\"}",
+      "answer": [
+        {
+          "kind": "person",
+          "slug": "26-27",
+          "title": "Mira Chautari",
+          "summary": "President",
+          "starts_at": null,
+          "place": null
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/site_search",
+      "body": "{\"p_text\":\"git\"}",
+      "answer": [
+        {
+          "kind": "guide",
+          "slug": "git-in-ten-minutes",
+          "title": "Git in ten minutes",
+          "summary": "Save your work and share it with a team.",
+          "starts_at": null,
+          "place": null
+        },
+        {
+          "kind": "event",
+          "slug": "past-workshop",
+          "title": "Git basics",
+          "summary": "Save your work, go back in time and share it with a team.",
+          "starts_at": "2026-12-01T04:15:00+00:00",
+          "place": "Computer lab"
+        },
+        {
+          "kind": "guide",
+          "slug": "put-a-site-online",
+          "title": "Put a site online",
+          "summary": "From your laptop to a public link.",
+          "starts_at": null,
+          "place": null
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/site_search",
+      "body": "{\"p_text\":\"no-such-thing\"}",
+      "answer": []
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/site_search",
+      "body": "{\"p_text\":\"python\"}",
+      "answer": [
+        {
+          "kind": "guide",
+          "slug": "set-up-python",
+          "title": "Set up Python",
+          "summary": "One version, one folder, no surprises.",
+          "starts_at": null,
+          "place": null
+        },
+        {
+          "kind": "article",
+          "slug": "python-or-javascript",
+          "title": "Python or JavaScript first?",
+          "summary": "Pick the one you can show a friend.",
+          "starts_at": null,
+          "place": null
+        },
+        {
+          "kind": "event",
+          "slug": "open-workshop",
+          "title": "Python from zero",
+          "summary": "Write your first small program and take it home.",
+          "starts_at": "2027-01-14T04:15:00+00:00",
+          "place": "Computer lab"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/rest/v1/rpc/site_search",
+      "body": "{\"p_text\":\"website\"}",
+      "answer": [
+        {
+          "kind": "event",
+          "slug": "first-website",
+          "title": "Build your first website",
+          "summary": "Make one page, style it and put it online before lunch.",
+          "starts_at": "2027-01-28T04:15:00+00:00",
+          "place": "Computer lab"
+        }
+      ]
+    }
+  ]
+}

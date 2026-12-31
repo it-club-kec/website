@@ -1,0 +1,64 @@
+/* The eye opens once in 900 ms. The headline only moves, so the first paint already shows it.
+   The words with the buttons only fade: a press ends the opening, and a button that jumps loses that press. */
+[data-dristi-opening] .lid {
+  animation: open 900ms cubic-bezier(0.76, 0, 0.24, 1) backwards;
+}
+[data-dristi-opening] .headline {
+  animation: rise 900ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+[data-dristi-opening] .words {
+  animation: fade 500ms cubic-bezier(0.16, 1, 0.3, 1) 400ms backwards;
+}
+@keyframes open {
+  from {
+    scale: 1 0.06;
+  }
+}
+@keyframes rise {
+  from {
+    translate: 0 24px;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Without a mouse to watch, the eye looks ahead and blinks. */
+.eye {
+  transform-origin: center;
+}
+[data-eyes='rest'] .eye {
+  animation: blink 5s ease-in-out 3s infinite;
+}
+@keyframes blink {
+  0%,
+  95%,
+  100% {
+    scale: 1;
+  }
+  97.5% {
+    scale: 1 0.06;
+  }
+}
+
+.draw {
+  animation: draw 1400ms cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+@keyframes draw {
+  from {
+    clip-path: inset(-3px 100% -3px 0);
+  }
+  to {
+    clip-path: inset(-3px 0 -3px 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draw,
+  [data-eyes='rest'] .eye,
+  [data-dristi-opening] :is(.lid, .headline, .words) {
+    animation: none;
+  }
+}

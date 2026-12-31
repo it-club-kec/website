@@ -1,0 +1,22 @@
+#!/bin/sh
+# Stops private files and secret keys from being committed by mistake.
+files=$(git diff --cached --name-only --diff-filter=ACMR)
+bad=$(printf '%s\n' "$files" | grep -E '^(docs|supabase|backups|exports)/|(^|/)\.env|\.(pem|key|p12|dump)$' | grep -vE '(^|/)\.env\.example$')
+if [ -n "$bad" ]; then
+  printf 'Stopped. These files are private:\n%s\n' "$bad" >&2
+  exit 1
+fi
+keys='sb_secret_[A-Za-z0-9_-]{10}|(^|[^A-Za-z0-9])re_[A-Za-z0-9_]{16}|eyJ[A-Za-z0-9_-]{20,}\.eyJ|-----BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{30}|github_pat_[A-Za-z0-9_]{20}|AIza[A-Za-z0-9_-]{30}|discord(app)?\.com/api/webhooks/[0-9]{8}'
+hits=$(git diff --cached -U0 --no-color | grep -E '^\+' | grep -cE -e "$keys")
+if [ "$hits" -gt 0 ]; then
+  echo "Stopped. $hits added line(s) look like a secret key. Move the value to .env.local." >&2
+  exit 1
+fi
+if git show :.env.example 2>/dev/null | grep -E '^(SUPABASE_[A-Z_]*KEY|JOBS_SECRET|HASH_PEPPER|LINK_SECRET|SIGNATURE_ENCRYPTION_KEY|RESEND_[A-Z_]+|AUTH_EMAIL_HOOK_SECRET|TURNSTILE_SECRET_KEY|GMAIL_APP_PASSWORD|OUTLOOK_CLIENT_SECRET|DISCORD_WEBHOOK_URL)=.+' >/dev/null; then
+  echo "Stopped. .env.example holds a real value. It must only hold names." >&2
+  exit 1
+fi
+code=$(printf '%s\n' "$files" | grep -E '\.(ts|tsx|mjs)$')
+if [ -n "$code" ] && [ -x node_modules/.bin/eslint ]; then
+  printf '%s\n' "$code" | tr '\n' '\0' | xargs -0 node_modules/.bin/eslint --max-warnings 0 --no-warn-ignored || exit 1
+fi

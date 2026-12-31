@@ -1,0 +1,73 @@
+/*
+ * The first visit: the logo comes together on dark, neon cuts in, then both are cut away. 45 degrees, as in the
+ * logo. The page lies ready below, and a press goes through to it.
+ */
+.first {
+  display: none;
+}
+:root[data-first] {
+  & .first {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    background: var(--kec-neutral-900);
+    pointer-events: none;
+    animation: cutAway 460ms cubic-bezier(0.7, 0, 0.2, 1) 960ms both;
+  }
+}
+.first svg {
+  overflow: visible;
+}
+.first svg > path {
+  fill: var(--kec-volt-400);
+  animation: assemble 440ms cubic-bezier(0.16, 1, 0.3, 1) 60ms backwards;
+}
+.first svg > .corner {
+  fill: var(--kec-neutral-0);
+}
+.wing {
+  --from: -46px -46px;
+}
+.corner {
+  --from: 46px -46px;
+}
+.stem {
+  --from: 46px 46px;
+}
+@keyframes assemble {
+  from {
+    opacity: 0;
+    translate: var(--from);
+  }
+}
+.firstNeon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--kec-volt-400);
+  animation: cutIn 420ms cubic-bezier(0.7, 0, 0.2, 1) 540ms both;
+}
+.first .firstNeon path {
+  fill: var(--kec-neutral-900);
+  animation: none;
+}
+@keyframes cutIn {
+  from {
+    clip-path: polygon(-200vh 0, -100vh 0, 0 100%, -200vh 100%);
+  }
+  to {
+    clip-path: polygon(-200vh 0, 100vw 0, calc(100vw + 100vh) 100%, -200vh 100%);
+  }
+}
+@keyframes cutAway {
+  from {
+    clip-path: polygon(-100vh 0, 200vw 0, 200vw 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(100vw 0, 200vw 0, 200vw 100%, calc(100vw + 100vh) 100%);
+    visibility: hidden;
+  }
+}

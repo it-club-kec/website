@@ -1,0 +1,68 @@
+/** The drawn covers. Every topic exists in both looks as public/art/covers/<topic>-<look>.svg. */
+export const coverTopics = {
+  general: 'General',
+  hackathon: 'Hackathon',
+  ctf: 'CTF',
+  security: 'Security',
+  'ui-and-ux': 'UI and UX',
+  website: 'Website',
+  backend: 'Backend',
+  python: 'Python',
+  javascript: 'JavaScript',
+  'prompt-engineering': 'Prompt engineering',
+  'git-and-github': 'Git and GitHub',
+  devops: 'DevOps',
+  cloud: 'Cloud',
+  'ai-and-ml': 'AI and ML',
+  'mobile-apps': 'Mobile apps',
+  data: 'Data',
+  database: 'Database',
+  hardware: 'Hardware',
+  networking: 'Networking',
+  robotics: 'Robotics',
+  'ar-and-vr': 'AR and VR',
+  'open-source': 'Open source',
+  'live-coding': 'Live coding',
+  'project-demo': 'Project demo',
+  'study-group': 'Study group',
+  talk: 'Talk',
+  'talk-show': 'Talk show',
+  podcast: 'Podcast',
+  debate: 'Debate',
+  interview: 'Interview',
+  career: 'Career',
+  'company-visit': 'Company visit',
+  'meet-up': 'Meet-up',
+  'welcome-day': 'Welcome day',
+  farewell: 'Farewell',
+  'award-night': 'Award night',
+  'quiz-night': 'Quiz night',
+  'movie-night': 'Movie night',
+  'music-night': 'Music night',
+  'board-games': 'Board games',
+  'sports-day': 'Sports day',
+  'photo-walk': 'Photo walk',
+  hike: 'Hike',
+  festival: 'Festival',
+  fundraiser: 'Fundraiser',
+  games: 'Games',
+  pubg: 'PUBG',
+  valorant: 'Valorant',
+  cs2: 'CS2',
+  'mobile-legends': 'Mobile Legends',
+  fifa: 'FIFA',
+  news: 'News',
+  story: 'Story',
+  'how-to': 'How to',
+  opinion: 'Opinion',
+} as const
+
+export const coverLooks = { color: 'Color', black: 'Black' } as const
+
+export type CoverTopic = keyof typeof coverTopics
+export type CoverLook = keyof typeof coverLooks
+export type CoverKey = `${CoverTopic}-${CoverLook}`
+
+export const coverKeys = Object.keys(coverTopics).flatMap((topic) =>
+  Object.keys(coverLooks).map((look) => `${topic}-${look}`),
+) as CoverKey[]

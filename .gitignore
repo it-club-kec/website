@@ -1,0 +1,38 @@
+# Packages and builds
+node_modules
+.next
+out
+dist
+build
+coverage
+test-results
+playwright-report
+*.tsbuildinfo
+next-env.d.ts
+
+# Secrets: only .env.example may be saved to git
+.env*
+!.env.example
+*.pem
+*.key
+*.p12
+*service-account*.json
+
+# Private: these stay on our computers and never go to GitHub
+/docs
+/supabase
+
+# Database copies and lists of people
+*.dump
+*.sql.gz
+/backups/
+/exports/
+
+# Tools and system files
+.vercel
+.supabase
+.DS_Store
+*.log
+.idea
+.vscode/*
+!.vscode/extensions.json

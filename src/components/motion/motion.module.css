@@ -1,0 +1,273 @@
+/* Only movement that needs keyframes. Everything else is a utility class next to the element. */
+
+.pulse {
+  animation: pulse 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes pulse {
+  0%,
+  61% {
+    scale: 0.5;
+  }
+  75%,
+  77% {
+    scale: 1;
+  }
+}
+
+/* The section stays visible for print and for less motion. */
+.reveal {
+  transition:
+    opacity 300ms var(--ease-soft),
+    translate 300ms var(--ease-soft);
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .reveal[data-reveal='wait'] {
+    opacity: 0;
+    translate: 0 24px;
+    transition: none;
+  }
+}
+
+.closed {
+  opacity: 0;
+}
+[data-eyes='rest'] .closed {
+  animation: blink 3.3s ease-out 1s infinite;
+}
+@keyframes blink {
+  91%,
+  100% {
+    opacity: 0;
+  }
+  94%,
+  95.5% {
+    opacity: 1;
+  }
+}
+
+/* Two waves in the first fifth, then a long rest. The arms turn around their shoulders in the drawing. */
+.wave {
+  transform-origin: 344px 246px;
+  animation: wave 9s ease-in-out 900ms infinite;
+}
+.sway {
+  transform-origin: 79px 284px;
+  animation: sway 9s ease-in-out 900ms infinite;
+}
+.waveMarks {
+  animation: waveMarks 9s ease-in-out 900ms infinite;
+}
+[data-away] > :is(.wave, .sway, .waveMarks, .closed) {
+  animation-play-state: paused;
+}
+@keyframes wave {
+  0%,
+  21%,
+  100% {
+    rotate: 0deg;
+  }
+  4%,
+  11% {
+    rotate: 20deg;
+  }
+  7.5%,
+  14.5% {
+    rotate: -5deg;
+  }
+  18% {
+    rotate: 12deg;
+  }
+}
+@keyframes sway {
+  0%,
+  21%,
+  100% {
+    rotate: 0deg;
+  }
+  4%,
+  11% {
+    rotate: 6deg;
+  }
+  7.5%,
+  14.5% {
+    rotate: -2deg;
+  }
+}
+@keyframes waveMarks {
+  0%,
+  21%,
+  100% {
+    translate: 0 0;
+  }
+  4%,
+  11%,
+  18% {
+    translate: 9px -6px;
+  }
+  7.5%,
+  14.5% {
+    translate: 0 0;
+  }
+}
+
+/* The first screen of Home. The headline only moves and never fades, so the first paint already shows it. */
+[data-opening] :is(.headline, .text, .actions, .cue, .yak, .mark) {
+  animation: rise 1100ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+[data-opening] :is(.text, .actions, .cue) {
+  animation-name: rise, fade;
+}
+[data-opening] .yak {
+  animation-name: climb;
+}
+[data-opening] .mark {
+  animation-name: slide, fade;
+}
+.headline {
+  --rise: 24px;
+}
+.text {
+  --rise: 38px;
+}
+.actions {
+  --rise: 53px;
+}
+.cue {
+  --rise: 14px;
+}
+@media (width >= 75rem) {
+  .headline {
+    --rise: 40px;
+  }
+  .text {
+    --rise: 64px;
+  }
+  .actions {
+    --rise: 88px;
+  }
+  .cue {
+    --rise: 24px;
+  }
+}
+@keyframes rise {
+  from {
+    translate: 0 var(--rise);
+  }
+}
+@keyframes climb {
+  from {
+    translate: 0 107%;
+  }
+}
+@keyframes slide {
+  from {
+    translate: 31.4% 0;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.bounce {
+  animation: bounce 2.65s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes bounce {
+  0%,
+  60% {
+    translate: 0 0;
+  }
+  75%,
+  77% {
+    translate: 0 10px;
+  }
+}
+
+:root[data-first] [data-opening] :is(.headline, .text, .actions, .cue, .yak, .mark) {
+  animation-delay: 1060ms;
+}
+
+/* Browsers without this keep the cue, which is fine. Keyboard focus always shows it. */
+@supports (animation-timeline: scroll()) {
+  .leave:not(:focus-visible) {
+    animation: leave linear both;
+    animation-timeline: scroll();
+    animation-range: 0 80px;
+  }
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* A page that is ready within 300 ms never meets the loader. Then one movement of 1600 ms, then neon. */
+.loader {
+  animation: appear 1ms 300ms backwards;
+}
+@keyframes appear {
+  from {
+    visibility: hidden;
+  }
+}
+.loaderYak {
+  animation: loaderYak 1600ms cubic-bezier(0.6, 0, 0.25, 1) 400ms both;
+}
+.loaderBar {
+  animation: loaderBar 1600ms cubic-bezier(0.6, 0, 0.25, 1) 400ms both;
+}
+.loaderNumber {
+  animation: loaderNumber 1600ms cubic-bezier(0.6, 0, 0.25, 1) 400ms both;
+}
+.loaderWords {
+  animation: loaderWords 1600ms cubic-bezier(0.6, 0, 0.25, 1) 400ms both;
+}
+.neon {
+  animation: neon 600ms cubic-bezier(0.76, 0, 0.24, 1) 2200ms backwards;
+}
+@keyframes loaderYak {
+  from {
+    translate: 0 104%;
+  }
+}
+@keyframes loaderBar {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes loaderNumber {
+  to {
+    translate: 0 calc(-100% * 10 / 11);
+  }
+}
+@keyframes loaderWords {
+  to {
+    translate: 0 calc(-100% * 2 / 3);
+  }
+}
+@keyframes neon {
+  from {
+    translate: 0 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse,
+  .bounce,
+  .loaderYak,
+  .loaderBar,
+  .loaderNumber,
+  .loaderWords,
+  .wave,
+  .sway,
+  .waveMarks,
+  [data-eyes='rest'] .closed,
+  [data-opening] :is(.headline, .text, .actions, .cue, .yak, .mark) {
+    animation: none;
+  }
+  .neon {
+    display: none;
+  }
+}

@@ -1,0 +1,339 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+@custom-variant hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
+/* Only names from Figma exist. A raw Tailwind color or radius does not compile to anything. */
+@theme inline {
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --font-*: initial;
+  --breakpoint-*: initial;
+
+  --breakpoint-tablet: 48rem;
+  --breakpoint-desktop: 75rem;
+
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-volt-50: var(--kec-volt-50);
+  --color-volt-100: var(--kec-volt-100);
+  --color-volt-200: var(--kec-volt-200);
+  --color-volt-300: var(--kec-volt-300);
+  --color-volt-400: var(--kec-volt-400);
+  --color-volt-500: var(--kec-volt-500);
+  --color-ember-400: var(--kec-ember-400);
+  --color-ember-500: var(--kec-ember-500);
+  --color-neutral-0: var(--kec-neutral-0);
+  --color-neutral-25: var(--kec-neutral-25);
+  --color-neutral-700: var(--kec-neutral-700);
+  --color-neutral-800: var(--kec-neutral-800);
+  --color-neutral-850: var(--kec-neutral-850);
+  --color-neutral-900: var(--kec-neutral-900);
+  --color-neutral-950: var(--kec-neutral-950);
+
+  --background-color-canvas: var(--kec-bg-canvas);
+  --background-color-surface: var(--kec-bg-surface);
+  --background-color-raised: var(--kec-bg-raised);
+  --background-color-subtle: var(--kec-bg-subtle);
+  --background-color-inverse: var(--kec-bg-inverse);
+  --background-color-brand: var(--kec-bg-brand);
+  --background-color-accent: var(--kec-bg-accent);
+  --background-color-warm: var(--kec-bg-warm);
+  --background-color-scrim: var(--kec-bg-scrim);
+  --background-color-primary: var(--kec-action-primary-bg);
+  --background-color-primary-hover: var(--kec-action-primary-bg-hover);
+  --background-color-primary-pressed: var(--kec-action-primary-bg-pressed);
+  --background-color-quiet: var(--kec-action-quiet-bg);
+  --background-color-quiet-hover: var(--kec-action-quiet-bg-hover);
+  --background-color-quiet-pressed: var(--kec-action-quiet-bg-pressed);
+  --background-color-disabled: var(--kec-action-disabled-bg);
+  --background-color-danger-action: var(--kec-action-danger-bg);
+  --background-color-danger-action-hover: var(--kec-action-danger-bg-hover);
+  --background-color-danger-action-pressed: var(--kec-action-danger-bg-pressed);
+  --background-color-success: var(--kec-status-success-bg);
+  --background-color-warning: var(--kec-status-warning-bg);
+  --background-color-danger: var(--kec-status-danger-bg);
+  --background-color-info: var(--kec-status-info-bg);
+  --background-color-strong: var(--kec-border-strong);
+
+  --text-color-default: var(--kec-fg-default);
+  --text-color-muted: var(--kec-fg-muted);
+  --text-color-subtle: var(--kec-fg-subtle);
+  --text-color-disabled: var(--kec-fg-disabled);
+  --text-color-inverse: var(--kec-fg-inverse);
+  --text-color-on-brand: var(--kec-fg-on-brand);
+  --text-color-accent: var(--kec-fg-accent);
+  --text-color-on-primary: var(--kec-action-primary-fg);
+  --text-color-on-danger: var(--kec-action-danger-fg);
+  --text-color-success: var(--kec-status-success-fg);
+  --text-color-warning: var(--kec-status-warning-fg);
+  --text-color-danger: var(--kec-status-danger-fg);
+  --text-color-info: var(--kec-status-info-fg);
+
+  --border-color-default: var(--kec-border-default);
+  --border-color-control: var(--kec-border-control);
+  --border-color-strong: var(--kec-border-strong);
+  --border-color-focus: var(--kec-border-focus);
+  --border-color-brand: var(--kec-bg-brand);
+  --border-color-danger: var(--kec-status-danger-fg);
+
+  --font-display: var(--font-chakra-petch), var(--font-nepali-numbers), system-ui, sans-serif;
+  --font-text: var(--font-dm-sans), var(--font-nepali-numbers), system-ui, sans-serif;
+  --font-code: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --default-font-family: var(--font-text);
+
+  --shadow-raised: 0 2px 4px rgb(18 18 18 / 8%), 0 8px 20px rgb(18 18 18 / 12%);
+  --shadow-dialog: 0 8px 16px rgb(18 18 18 / 10%), 0 24px 56px rgb(18 18 18 / 22%);
+
+  --ease-soft: cubic-bezier(0.23, 1, 0.32, 1);
+  --default-transition-timing-function: var(--ease-soft);
+  --transition-duration-press: 80ms;
+  --transition-duration-hover: 120ms;
+  --transition-duration-toggle: 180ms;
+  --transition-duration-line: 200ms;
+  --transition-duration-card: 240ms;
+  --transition-duration-open: 250ms;
+  --transition-duration-close: 170ms;
+  --transition-duration-reveal: 300ms;
+}
+
+@utility type-display-xl {
+  font: 700 var(--kec-font-size-display-xl) / var(--kec-line-height-display-xl) var(--font-display);
+  letter-spacing: -0.02em;
+}
+@utility type-display-lg {
+  font: 700 var(--kec-font-size-display-lg) / var(--kec-line-height-display-lg) var(--font-display);
+  letter-spacing: -0.015em;
+}
+@utility type-heading-xl {
+  font: 700 var(--kec-font-size-heading-xl) / var(--kec-line-height-heading-xl) var(--font-display);
+  letter-spacing: -0.01em;
+}
+@utility type-heading-lg {
+  font: 600 var(--kec-font-size-heading-lg) / var(--kec-line-height-heading-lg) var(--font-display);
+  letter-spacing: -0.005em;
+}
+@utility type-heading-md {
+  font: 600 var(--kec-font-size-heading-md) / var(--kec-line-height-heading-md) var(--font-display);
+}
+@utility type-heading-sm {
+  font: 600 var(--kec-font-size-heading-sm) / var(--kec-line-height-heading-sm) var(--font-display);
+}
+@utility type-body-lg {
+  font: 400 var(--kec-font-size-body-lg) / var(--kec-line-height-body-lg) var(--font-text);
+}
+@utility type-body-md {
+  font: 400 var(--kec-font-size-body-md) / var(--kec-line-height-body-md) var(--font-text);
+}
+@utility type-body-md-strong {
+  font: 600 var(--kec-font-size-body-md) / var(--kec-line-height-body-md) var(--font-text);
+}
+@utility type-body-sm {
+  font: 400 var(--kec-font-size-body-sm) / var(--kec-line-height-body-sm) var(--font-text);
+}
+@utility type-label-lg {
+  font: 600 var(--kec-font-size-label-lg) / var(--kec-line-height-label-lg) var(--font-display);
+}
+@utility type-label-md {
+  font: 600 var(--kec-font-size-label-md) / var(--kec-line-height-label-md) var(--font-display);
+}
+@utility type-label-sm {
+  font: 600 var(--kec-font-size-label-sm) / var(--kec-line-height-label-sm) var(--font-display);
+  letter-spacing: 0.01em;
+}
+@utility type-code {
+  font: 400 var(--kec-font-size-body-sm) / var(--kec-line-height-body-sm) var(--font-code);
+  /* The font joins != into one sign, and nobody could type what they see. */
+  font-variant-ligatures: none;
+}
+
+/* Content up to 1280 wide with the page margin of the current screen size. */
+@utility page-width {
+  width: 100%;
+  max-width: calc(80rem + 2 * var(--kec-layout-margin));
+  margin-inline: auto;
+  padding-inline: var(--kec-layout-margin);
+}
+@utility section-space {
+  padding-block: var(--kec-layout-section);
+}
+
+/* Makes a small control 44 px big for fingers without changing how it looks. */
+@utility touch-target {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: max(100%, 2.75rem);
+    height: max(100%, 2.75rem);
+    transform: translate(-50%, -50%);
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
+  [data-theme='dark'] {
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      color-scheme: dark;
+    }
+  }
+
+  /* The room for a scroll bar stays, so nothing jumps sideways when a dialog locks the page. */
+  html {
+    scrollbar-gutter: stable;
+  }
+  html:has(dialog:modal) {
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-canvas text-default type-body-md antialiased;
+    min-height: 100dvh;
+    overflow-wrap: break-word;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--kec-border-focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--kec-volt-400);
+    color: var(--kec-neutral-900);
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary,
+  label {
+    touch-action: manipulation;
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  input,
+  textarea {
+    caret-color: var(--kec-fg-default);
+  }
+
+  :autofill {
+    box-shadow: 0 0 0 100vmax var(--kec-bg-surface) inset;
+    -webkit-text-fill-color: var(--kec-fg-default);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Changing the theme must not start every color transition on the page at once. */
+[data-theme-changing] *,
+[data-theme-changing] ::before,
+[data-theme-changing] ::after {
+  transition: none !important;
+}
+
+/*
+ * From one page to the next: a neon band with the slanted edge of the logo. The old page is cut away first and
+ * shows the band behind it, then the new page follows. The whole window moves as one picture, also when the old
+ * page was scrolled. That is why the names that React gives to parts of the page are off.
+ */
+[data-cut] {
+  view-transition-name: root !important;
+  & #content {
+    view-transition-name: none !important;
+  }
+  &::view-transition {
+    background: var(--kec-volt-400);
+    pointer-events: none;
+  }
+  &::view-transition-group(root) {
+    animation: none;
+  }
+  &::view-transition-old(root),
+  &::view-transition-new(root) {
+    animation: 420ms cubic-bezier(0.7, 0, 0.2, 1) both cut-away;
+    mix-blend-mode: normal;
+  }
+  &::view-transition-new(root) {
+    animation-name: cut-in;
+    animation-delay: 80ms;
+  }
+}
+/* 100vh to the side for 100vh down: 45 degrees, as in the logo. */
+@keyframes cut-away {
+  from {
+    clip-path: polygon(-100vh 0, 200vw 0, 200vw 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(100vw 0, 200vw 0, 200vw 100%, calc(100vw + 100vh) 100%);
+  }
+}
+@keyframes cut-in {
+  from {
+    clip-path: polygon(-200vh 0, -100vh 0, 0 100%, -200vh 100%);
+  }
+  to {
+    clip-path: polygon(-200vh 0, 100vw 0, calc(100vw + 100vh) 100%, -200vh 100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cut]::view-transition-old(root),
+  [data-cut]::view-transition-new(root) {
+    animation-duration: 1ms;
+    animation-delay: 0s;
+  }
+}
+
+/*
+ * The mascot is drawn with a dark line, which a dark page swallows, and then it seems to float. There it gets a
+ * fine rim, one shadow and not four, because the graphics chip draws it again with every wave. A light band inside a dark page has none.
+ */
+:root,
+[data-theme='light'] {
+  --yak-rim: none;
+}
+[data-theme='dark'] {
+  --yak-rim: drop-shadow(0 0 1.2px var(--kec-neutral-400));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --yak-rim: drop-shadow(0 0 1.2px var(--kec-neutral-400));
+  }
+}
+@utility yak-rim {
+  filter: var(--yak-rim);
+}

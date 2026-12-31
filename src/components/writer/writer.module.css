@@ -1,0 +1,181 @@
+/* The page to type on. It is a file of its own, so public pages do not load it. */
+
+.text {
+  position: relative;
+  min-height: 12rem;
+  outline: none;
+  white-space: break-spaces;
+  overflow-wrap: anywhere;
+  font-variant-ligatures: none;
+  font: 400 var(--kec-font-size-body-lg) / var(--kec-line-height-body-lg) var(--font-text);
+  counter-reset: step;
+}
+.text > * + * {
+  margin-top: 1rem;
+}
+.text > * + h2 {
+  margin-top: 2rem;
+}
+.text h2 {
+  font: 600 var(--kec-font-size-heading-md) / var(--kec-line-height-heading-md) var(--font-display);
+}
+.steps h2 {
+  position: relative;
+  min-height: 2.5rem;
+  padding: 0.25rem 0 0.25rem 3.25rem;
+}
+.steps h2::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  inset: 0 auto auto 0;
+  min-width: 2.5rem;
+  padding: 0.25rem 0.5rem;
+  text-align: center;
+  background: var(--kec-bg-brand);
+  color: var(--kec-fg-on-brand);
+}
+.text ul,
+.text ol {
+  padding-left: 1.75rem;
+}
+.text ul {
+  list-style: disc;
+}
+.text ol {
+  list-style: decimal;
+}
+.text li + li {
+  margin-top: 0.5rem;
+}
+.text li::marker {
+  color: var(--kec-fg-muted);
+}
+.text strong {
+  font-weight: 600;
+}
+.text code {
+  padding-inline: 0.25rem;
+  background: var(--kec-bg-subtle);
+  font-family: var(--font-code);
+  font-variant-ligatures: none;
+  font-size: 0.875em;
+}
+.text a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* The words of an empty line. They are no text, so nobody has to delete them. */
+.empty {
+  position: relative;
+}
+.empty::after {
+  content: attr(data-hint);
+  position: absolute;
+  inset: 0 0 auto 0;
+  overflow: hidden;
+  color: var(--kec-fg-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+@media (width < 48rem) {
+  .empty::after {
+    content: attr(data-hint-phone);
+  }
+  p.empty::after {
+    font-size: 0.875rem;
+  }
+}
+.steps h2.empty::after {
+  inset: 0.25rem 0 auto 3.25rem;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25rem;
+  padding: 1rem;
+  border: 1px solid var(--kec-border-default);
+  background: var(--kec-bg-raised);
+  font: 400 var(--kec-font-size-body-md) / var(--kec-line-height-body-md) var(--font-text);
+}
+.quote {
+  background: var(--kec-bg-subtle);
+}
+.quoteText {
+  font: 600 var(--kec-font-size-heading-md) / var(--kec-line-height-heading-md) var(--font-display);
+}
+.quoteName,
+.noteTitle,
+.questionText {
+  font: 600 var(--kec-font-size-label-lg) / var(--kec-line-height-label-lg) var(--font-display);
+}
+.quoteAbout,
+.caption,
+.codeTitle {
+  color: var(--kec-fg-muted);
+  font-size: var(--kec-font-size-body-sm);
+}
+.codeText {
+  font: 400 var(--kec-font-size-body-sm) / var(--kec-line-height-body-sm) var(--font-code);
+  font-variant-ligatures: none;
+}
+.note[data-tone='info'] {
+  background: var(--kec-status-info-bg);
+}
+.note[data-tone='success'] {
+  background: var(--kec-status-success-bg);
+}
+.note[data-tone='warning'] {
+  background: var(--kec-status-warning-bg);
+}
+.note[data-tone='danger'] {
+  background: var(--kec-status-danger-bg);
+}
+.note .empty::after,
+.quote .empty::after {
+  color: inherit;
+}
+.side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  user-select: none;
+}
+.side select {
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding-inline: 0.5rem;
+  border: 1px solid var(--kec-border-control);
+  background: var(--kec-bg-surface);
+  color: var(--kec-fg-default);
+}
+.side button {
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--kec-border-control);
+  background: var(--kec-bg-surface);
+  color: var(--kec-fg-default);
+  font: 600 var(--kec-font-size-label-md) / var(--kec-line-height-label-md) var(--font-display);
+}
+.side img {
+  max-width: 100%;
+  max-height: 24rem;
+  object-fit: contain;
+}
+.side p {
+  width: 100%;
+  color: var(--kec-fg-muted);
+  font-size: var(--kec-font-size-body-sm);
+}
+
+/* ProseMirror marks a chosen part with these names. */
+.text :global(.ProseMirror-selectednode) {
+  outline: 3px solid var(--kec-border-focus);
+}
+.text:global(.ProseMirror-hideselection) *::selection {
+  background: transparent;
+}
